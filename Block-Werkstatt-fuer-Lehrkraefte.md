@@ -223,6 +223,10 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Nutzerverwaltung**: Lehrkräfte sehen nur noch die Konten ihrer eigenen Klassen; der CSV-Import und die Startkarten „Jahrgangsstufe 10“ und „Systemstatus“ sind der Administration vorbehalten.
 * **Admin-Einstellungen**: Der Demo-Modus lässt sich dort ein- und ausschalten, eine Ankündigung wird allen auf der Startseite angezeigt.
 
+## Neu in Runde 20 (0.20.0)
+
+* **InfoBook-Navigation**: Die linke Seitenleiste zeigt nur noch die Seiten des gewählten Abschnitts; das Eingabefeld für eine neue Seite steht einmal am Ende der Liste. Der gewählte Abschnitt ist hervorgehoben, weitere Abschnitte und „Neuer Abschnitt“ (aufklappbar) bleiben erreichbar.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.

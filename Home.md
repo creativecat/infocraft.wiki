@@ -54,6 +54,12 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Rechte sind geschärft: Der CSV-Import und die Bereiche „Jahrgangsstufe 10“ und „Systemstatus“ auf der Startseite sehen nur Admins, Lehrkräfte sehen in der Nutzerverwaltung nur ihre eigenen Klassen.
 * Das Impressum zeigt die Anbieterangaben als strukturierte Tabelle (Angaben gemäß § 5 DDG).
 
+## Neu in 0.20.0
+
+* Die linke InfoBook-Navigation zeigt nur noch die Seiten des aktuell gewählten Abschnitts; das Eingabefeld für eine neue Seite steht genau einmal am Ende der Liste.
+* Der aktive Abschnitt ist als Beschriftung hervorgehoben, die übrigen Abschnitte bleiben als Verweise erreichbar; „Neuer Abschnitt“ ist aufklappbar.
+* Eigene Bereiche anderer Konten sind für Schülerinnen und Schüler nicht mehr in der Navigation sichtbar.
+
 ## Zielgruppe
 
 * **Lehrkräfte** starten mit der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].
