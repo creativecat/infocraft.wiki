@@ -260,6 +260,13 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 
 * **Netzwerk-Werkstatt für die 7. Jahrgangsstufe**: Die Klasse baut gemeinsam ein simuliertes Heimnetz: Router mit Ports, Computer, Smartphone, Drucker, Webserver, DNS-Server und Access Point erhalten automatisch lokale IPs (192.168.0.x). Am Webserver bauen Schülerinnen und Schüler eigene Webseiten (Vorlage "Schulzeitung"), schalten sie frei und rufen sie im simulierten Browser über IP oder Domain auf; die Fehlerfälle (kein DNS, unbekannte Domain, kein Webserver, 404) machen sichtbar, was beim Aufruf einer Seite passiert. WLAN-Name und Passwort werden am Router eingerichtet, das Smartphone tritt über die WLAN-Einstellungen bei, Access Points erweitern das Netz. Acht Missionen führen spielerisch durch die Werkstatt. Die Lehrkraft kann das Klassennetz als JSON exportieren, importieren und zurücksetzen. Passt zu LehrplanPLUS 7: Struktur und Funktionsweise des Internets, Adressierung (IP, DNS), WWW als Dienst.
 
+## Neu in Runde 30 (0.30.0)
+
+* **Vier Beispielseiten für den Webserver**: Neue Webserver starten leer und zeigen im Browser den 404, genau wie im echten Web. Ein Klick lädt eine fertige Seite (Schulzeitung, Sportclub, Wetterdienst oder Kochblog) mit eigener Domain, die danach frei bearbeitbar ist.
+* **Brücke zur HTML-Werkstatt**: Jede Webserver-Seite lässt sich per Knopf in die HTML-Werkstatt übernehmen und dort mit eigenem HTML und CSS weiterbauen. Umgekehrt übernimmt der Webserver eigene HTML-Projekte aus der HTML-Werkstatt ins Klassennetz. So lassen sich Netzwerk-Themen und Web-Authoring verzahnen.
+* **Drucker per Kabel oder WLAN**: Der Drucker lässt sich klassisch per Kabel anschließen oder drahtlos ins WLAN einbinden, jederzeit umstöpseln. Der Browser kann eine aufgerufene Seite an den Drucker schicken, der Druck erscheint im Router-Log.
+* **Stufen-Umschalter für die Oberstufe**: Lehrkräfte schalten die Werkstatt zwischen Unter- und Oberstufe um. In der Oberstufe zeigt der Browser nach jedem Aufruf alle sieben Schichten des OSI-Modells mit den konkreten Werten des eigenen Netzes (Anwendung mit HTTP/DNS, Transport mit TCP-Port, Vermittlung mit IP, Übertragung mit Kabel oder WLAN), geeignet für Informatik der Oberstufe.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.

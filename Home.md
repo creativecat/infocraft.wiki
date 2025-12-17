@@ -19,7 +19,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | HTML-Werkstatt | Webseiten schreiben und direkt im Browser betrachten |
 | Python-Werkstatt | Python-Programme im Browser bearbeiten |
 | Java-IDE | Java-Projekte mit Grafik-API, Konsole und Diagramm-Sicht |
-| Netzwerk-Werkstatt | Ein simuliertes Heimnetz mit Router, Geräten, Browser, Webserver und DNS: eigene Webseiten bauen, freischalten und über IP oder Domain aufrufen, Missionen lösen |
+| Netzwerk-Werkstatt | Ein simuliertes Heimnetz mit Router, Geräten, Browser, Webserver und DNS: eigene Webseiten bauen, freischalten und über IP oder Domain aufrufen, Beispielseiten laden, Seiten mit der HTML-Werkstatt austauschen, Drucker per Kabel oder WLAN anbinden, für die Oberstufe OSI-Schichten anzeigen; Missionen lösen |
 | Assembler | Kleine VM mit Register- und Speicheransicht für Maschinennähe |
 | SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, Anwendungen wie ein Shop und erzählte SQL-Abenteuer mit Kapiteln |
 | Quiz | Quiz-Baukasten mit Auswertung |
@@ -75,13 +75,13 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in 0.28.0 und 0.29.0
+## Neu in 0.30.0
 
-* **Prüfungsmodus in vier Phasen**: Vorbereitung, Durchführung, Korrektur und Herausgabe; Arbeiten an A/B-Gruppen, Gruppen einzeln starten oder nachstarten, Live-Sperre ohne eigenes Neuladen, Code-Korrektur mit BE-Summen und farbigem Zeilen-Diff (#209 bis #212).
-* **Ankündigungen mit Zeitraum**: Ankündigungen können optional mit Anzeige-Zeitraum von/bis gepflegt werden (#208).
-* **Netzwerk-Werkstatt (7. Jahrgangsstufe)**: Ein simuliertes Heimnetz mit Router, Ports und lokalen IPs (192.168.0.x): Computer, Smartphone, Drucker, Webserver, DNS-Server und Access Point anstecken, WLAN mit Passwort einrichten, eigene Webseiten auf dem Webserver bauen und freischalten, im Browser per IP oder Domain aufrufen, DNS-Tabellen pflegen, acht Missionen lösen; die Klasse teilt sich ein Netz, die Lehrkraft kann exportieren, importieren und zurücksetzen (#220 bis #226).
+* **Netzwerk-Werkstatt mit Beispielseiten und Brücke zur HTML-Werkstatt**: Neue Webserver starten ohne Inhalt und zeigen den 404, bis eine Seite freigeschaltet wird; vier fertige Beispielseiten (Schulzeitung, Sportclub, Wetterdienst, Kochblog) lassen sich per Knopfdruck laden. Jede Webserver-Seite lässt sich in die HTML-Werkstatt übernehmen und dort mit eigenem HTML/CSS weiterbauen, und eigene HTML-Projekte wandern zurück auf den Webserver.
+* **Drucker flexibel anschließen**: Der Netzwerk-Drucker arbeitet per Kabel oder WLAN, jederzeit umstöpselbar; der Browser kann Webseiten an den Drucker schicken.
+* **Stufen-Umschalter mit OSI-Schichten (Oberstufe)**: Lehrkräfte schalten die Werkstatt hoch; in Stufe 2 zeigt der Browser zu jedem Aufruf alle sieben Schichten des OSI-Modells mit den konkreten Werten des eigenen Netzes.
 
-## Zielgruppe## Zielgruppe
+## Zielgruppe
 
 * **Lehrkräfte** starten mit der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].
 * **Mitentwickler** finden technische Hintergründe auf der Seite [[Block-Werkstatt-fuer-Entwickler]].
