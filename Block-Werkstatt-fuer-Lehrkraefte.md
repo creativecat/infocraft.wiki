@@ -267,6 +267,8 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Drucker per Kabel oder WLAN**: Der Drucker lässt sich klassisch per Kabel anschließen oder drahtlos ins WLAN einbinden, jederzeit umstöpseln. Der Browser kann eine aufgerufene Seite an den Drucker schicken, der Druck erscheint im Router-Log.
 * **Stufen-Umschalter für die Oberstufe**: Lehrkräfte schalten die Werkstatt zwischen Unter- und Oberstufe um. In der Oberstufe zeigt der Browser nach jedem Aufruf alle sieben Schichten des OSI-Modells mit den konkreten Werten des eigenen Netzes (Anwendung mit HTTP/DNS, Transport mit TCP-Port, Vermittlung mit IP, Übertragung mit Kabel oder WLAN), geeignet für Informatik der Oberstufe.
 
+Falls die Werkstatt nach dem Update leer erschien: das Update a46ae77 (17.11.2026) behebt das; nach `git pull` und hartem Neuladen erscheint die Bühne auch bei alten Netzständen.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
