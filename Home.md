@@ -80,7 +80,7 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * **Netzwerk-Werkstatt mit Beispielseiten und Brücke zur HTML-Werkstatt**: Neue Webserver starten ohne Inhalt und zeigen den 404, bis eine Seite freigeschaltet wird; vier fertige Beispielseiten (Schulzeitung, Sportclub, Wetterdienst, Kochblog) lassen sich per Knopfdruck laden. Jede Webserver-Seite lässt sich in die HTML-Werkstatt übernehmen und dort mit eigenem HTML/CSS weiterbauen, und eigene HTML-Projekte wandern zurück auf den Webserver.
 * **Drucker flexibel anschließen**: Der Netzwerk-Drucker arbeitet per Kabel oder WLAN, jederzeit umstöpselbar; der Browser kann Webseiten an den Drucker schicken.
 * **Stufen-Umschalter mit OSI-Schichten (Oberstufe)**: Lehrkräfte schalten die Werkstatt hoch; in Stufe 2 zeigt der Browser zu jedem Aufruf alle sieben Schichten des OSI-Modells mit den konkreten Werten des eigenen Netzes.
-* **Robust gegen alte Netzstände (#233)**: Gespeicherte Netze werden beim Laden immer normalisiert, kaputte oder historische Datenstände lassen die Werkstatt nicht mehr leer zurück; der Reset-Knopf stellt jederzeit ein sauberes Netz her.
+* **Robust gegen alte Netzstände (#233, #234)**: Gespeicherte Netze werden beim Laden immer normalisiert, und die Werkstatt startet sich im Browser jetzt selbst auf. Kaputte oder historische Datenstände lassen die Seite nicht mehr leer zurück; der Reset-Knopf stellt jederzeit ein sauberes Netz her.
 
 ## Zielgruppe
 
