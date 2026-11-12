@@ -231,6 +231,14 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 
 * **InfoBook**: Buchansicht und Seitenansicht sehen jetzt gleich aus; eine Breadcrumb (Buch › Abschnitt › Seite) zeigt den Standort, und der Buch-Link öffnet direkt die zuletzt besuchte Seite. Die Verwaltung (Buchpaket importieren, Abschnitt löschen) sitzt in der Abschnittsansicht im Hauptbereich.
 
+## Neu in Runde 22 (0.22.0)
+
+* **InfoBook-Navigation**: Abschnitte lassen sich auf- und zuklappen, der Zustand wird je Abschnitt gemerkt. "Neue Seite" steht genau einmal, egal wie viele Abschnitte offen sind.
+* **Buchpaket-Import**: sitzt an fester Stelle unten in der Navigation; leere Abschnitte zeigen dieselbe Karten-Ansicht mit einer Platzhalter-Karte.
+* **Präsentationsmodus**: Die Elemente einer Folie erscheinen einzeln per Klick oder Leertaste (Pfeiltaste rechts weiter, Pfeiltaste links zurück), ein automatischer Wechsel ist entfallen.
+* **Vorschau**: öffnet im gleichen Fenster statt in einem neuen.
+* **Klassenkarte**: Der Klassen-Baustein im Diagramm-Editor zeigt einen echten UML-Kasten mit Attributen und Methoden, auch im Lesemodus einer InfoBook-Seite.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.

@@ -67,6 +67,15 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Buch-Link startet direkt auf der zuletzt besuchten Seite, ohne Verlauf auf der ersten Seite des Buchs.
 * Der Ein-/Ausklapp-Knopf der Navigation ist ein dezenter Icon-Knopf im Stil der Kopfzeile.
 
+## Neu in 0.22.0
+
+* Die Abschnitte in der InfoBook-Navigation sind aufklappbar; InfoCraft merkt sich den Zustand je Abschnitt im Browser.
+* Das Eingabefeld "Neue Seite" steht genau einmal, egal wie viele Abschnitte geöffnet sind; der Buchpaket-Import sitzt an fester Stelle unten in der Navigation.
+* Leere Abschnitte zeigen dasselbe Karten-Design wie gefüllte, mit einer Platzhalter-Karte.
+* Der Präsentationsmodus blendet die Elemente einer Seite einzeln per Klick ein (Leertaste oder Pfeiltaste rechts), statt automatisch weiterzuschalten; Pfeiltaste links blendet rückwärts aus.
+* Die Vorschau einer InfoBook-Seite öffnet im gleichen Fenster.
+* Die Klassenkarte im Diagramm-Baustein des InfoBook zeigt einen echten UML-Kasten mit Attributen und Methoden, im Editor und im Lesemodus.
+
 ## Zielgruppe
 
 * **Lehrkräfte** starten mit der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].
