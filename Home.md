@@ -13,6 +13,9 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | --- | --- |
 | Block-Werkstatt | Visuelles Programmieren mit Blöcken, Bühne, Figuren; Code-Ansicht und Portierung nach Java/Python |
 | Automaten | Endliche Automaten zeichnen, Wörter prüfen, Übergangstabelle und Trap-Zustand |
+| Kellerautomat | Automaten mit Kellerspeicher: Übergänge zeichnen, Wörter und Wortlisten prüfen, formale Beschreibung |
+| Turingmaschine | Band, Lese-/Schreibkopf und Regeln: Wörter im Einzelschritt oder am Stück prüfen |
+| Schaltwerk | Digitale Schaltungen: Schalter, Gatter, Flipflops und Takt verdrahten, live auswerten |
 | HTML-Werkstatt | Webseiten schreiben und direkt im Browser betrachten |
 | Python-Werkstatt | Python-Programme im Browser bearbeiten |
 | Java-IDE | Java-Projekte mit Grafik-API, Konsole und Diagramm-Sicht |
@@ -30,6 +33,10 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 * Das Projekt folgt [semantischer Versionierung](https://semver.org/lang/de/). Die App-Version steht im Footer jeder Seite, alle Änderungen stehen im `CHANGELOG.md` im Haupt-Repository.
 * Jede Datei beginnt mit einem Kopf mit Autor, Lizenz und Version.
 * Lizenz: **CC BY-NC-SA 4.0** (Namensnennung, nicht kommerziell, gleiche Bedingungen).
+
+## Rechtliches
+
+Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. Die Betreiber-Art (Schule oder Privatperson) wird dort gewählt, die Texte passen sich automatisch an.
 
 ## Zielgruppe
 

@@ -50,6 +50,7 @@ Blöcke mit runder Kopf-Spitze starten Skripte.
 | Wenn Taste `Leertaste` gedrückt wird | 🧠 | Startet bei Tastendruck (auch Buchstaben und Ziffern) |
 | Wenn ich `Nachricht 1` erhalte | 🎓 | Startet, wenn jemand diese Nachricht sendet |
 | Wenn ich angeklickt werde | 🧠 | Startet bei Klick auf die Figur auf der Bühne |
+| Wenn ich als Klon gestartet werde | 🧠 | Startet das Skript in jedem neu erzeugten Klon |
 | sende `Nachricht 1` | 🎓 | Startet alle Empfänger-Skripte dieser Nachricht |
 | sende `Nachricht 1` und warte | 🎓 | Wie senden, wartet aber bis alle Empfänger fertig sind |
 
@@ -100,6 +101,8 @@ Blöcke mit runder Kopf-Spitze starten Skripte.
 | warte bis { } | 🧠 | Wartet, bis die Bedingung wahr ist |
 | wiederhole bis { } | 🧠 | Wiederholt, bis die Bedingung wahr ist |
 | stoppe alles | 🧠 | Hält alle Skripte an |
+| erzeuge Klon von `Figur` | 🧠 | Legt eine Kopie einer Figur auf die Bühne und startet deren Klon-Skript, maximal 300 Klone |
+| lösche diesen Klon | 🧠 | Entfernt den Klon, beim Original passiert nichts |
 
 ### Wahrnehmung (türkis)
 
@@ -131,7 +134,15 @@ Blöcke mit runder Kopf-Spitze starten Skripte.
 
 ### Variablen (pink, nur 🎓)
 
-Die Kategorie Variablen erscheint nur im Expertenmodus. Über „Neue Variable“ entstehen eigene Werte mit „setze auf“, „ändere um“ und einer Pille zum Abfragen.
+Die Kategorie Variablen erscheint nur im Expertenmodus. Über „Neue Variable“ entstehen eigene Werte mit „setze auf“, „ändere um“ und einer Pille zum Abfragen. Dazu kommen **Listen** (auch nur 🎓): „füge zu Liste hinzu“, „lösche n. aus Liste“, „ersetze n. durch“, „n. Eintrag von“ (Pille), „Länge von“ (Pille) und „enthält?“ (Baustein). Neue Listen legt der Listen-Knopf neben den Variablen an.
+
+### Meine Blöcke (violett)
+
+Eigene Bausteine ohne Parameter: „Definiere `Mein Baustein`“ startet ein Skript, der zugehörige Block mit dem Baustein-Namen ruft es auf. Der Baustein-Knopf in der Werkzeugleiste legt neue Bausteine an. So lassen sich wiederkehrende Abläufe benennen, ein Baustein darf weitere Bausteine aufrufen (bis Tiefe 64).
+
+### Bühne (türkis, nur bei ausgewählter Bühne)
+
+Wählt man in der Figurenliste die Bühne aus, gibt es eine eigene Kategorie: „wechsle zu Hintergrund“ (Papier, Sonnenaufgang, Meer, Wiese) und „nächster Hintergrund“. Der Hintergrund wird hinter die Figuren gezeichnet und bleibt beim Figurenwechsel stehen.
 
 ### Stift (oliv)
 
@@ -174,17 +185,31 @@ Mit dem Figurennamen als Präfix steuert man gezielt: `robo.gehe 50` bewegt nur 
 * Beim Einfügen in eine Öffnung (Schleifenkörper, Dann-Zweig) zeigt eine Linie die genaue Einfügestelle: eine waagerechte Linie zwischen zwei Blöcken, eine kleine Linie am oberen Rand für „ganz vorne“.
 * Ein Block samt aller innen steckenden Blöcke zieht immer als ganzes.
 
+## Die Automaten-Werkstatt
+
+Für das Thema „Formale Sprachen und endliche Automaten“ (Oberstufe) hat die Code-Werkstatt einen eigenen Projekttyp **Automaten**: Zustände zeichnen, benennen und verschieben, Übergänge mit Eingabezeichen beschriften, Start- und Endzustände markieren. Wörter lassen sich sofort, im Einzelschritt, als Animation und als ganze Liste prüfen; ein Knopf ergänzt alle fehlenden Übergänge in einen Trap-Zustand. Daneben stehen der Automat als 5-Tupel mit Übergangstabelle, eine Analyse (deterministisch? vollständig?) sowie der Export als PNG-Bild und als Datei bereit.
+
+Drei weitere Simulator-Werkstätten ergänzen die Reihe (jeweils mit Startprojekt, LehrplanPLUS Bayern):
+
+* **Kellerautomat** (Informatik 11, kontextfreie Sprachen): Zustände und Übergänge zeichnen, zusätzlich wird der Keller mitgeschrieben. Wörter einzeln oder als Liste prüfen, Akzeptanz per Endzustand oder leerem Keller, dazu die formale Beschreibung. Startprojekt: aⁿbⁿ.
+* **Turingmaschine** (Informatik 13, Grenzen der Berechenbarkeit): Regeln aus Zustand, gelesenem und geschriebenem Zeichen, Bewegung und Folgezustand. Wörter am Stück oder Schritt für Schritt prüfen, das Band bleibt sichtbar. Startprojekt: Binär-Inkrement (1011 wird zu 1100).
+* **Schaltwerk** (Digitaltechnik): Schalter, Lampen, UND, ODER, NICHT, NAND, XOR, Takt und D-Flipflop platzieren und verdrahten. Das Netz wird live ausgewertet, der Takt-Knopf treibt Flipflops an. Startprojekt: Halbaddierer.
+
+## Neue Funktionen der Block-Werkstatt (0.17.0)
+
+* **Klone**: Figuren vervielfältigen, jeder Klon läuft sein eigenes Skript („Wenn ich als Klon gestartet werde“), Obergrenze 300 Klone.
+* **Listen** (Expertenmodus): Werte sammeln, abfragen und ändern, Grundlage für Wetten, Highscores und Statistiken.
+* **Eigene Bausteine**: Wiederkehrende Abläufe benennen und aufrufen.
+* **Bühnen-Hintergründe**: Vier Szenen (Papier, Sonnenaufgang, Meer, Wiese) für kleine Geschichten.
+* **Vorlagen**: Fertige Beispielprogramme (Roboter-Dialog, Zeichner, Verfolger) per Klick in den Editor laden.
+* **Vollbild**: Die Bühne als große Präsentationsfläche, ein Klick blendet den Editor aus.
+
+Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellungen; die Betreiber-Art (Schule oder Privatperson) passt die Texte automatisch an.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
 2. **Nachrichten** (Expertenmodus): Zwei Figuren, eine sendet `Nachricht 1`, die andere empfängt und antwortet (Vorbote von Ereignis-orientierter Programmierung).
 3. **Von Blöcken zu Objekten**: Ein fertiges Block-Programm in der Code-Ansicht öffnen und die Klassen den Figuren zuordnen lassen. Dann in der Java- oder Python-Werkstatt weiterarbeiten.
 4. **Konsole als Kleingruppen-Plenum**: Positionen abfragen (`info`), gezielt steuern, Ergebnisse vorhersagen lassen.
-
-## Die Automaten-Werkstatt
-
-Für das Thema „Formale Sprachen und endliche Automaten“ (Oberstufe) hat die Code-Werkstatt einen eigenen Projekttyp **Automaten**: Zustände zeichnen, benennen und verschieben, Übergänge mit Eingabezeichen beschriften, Start- und Endzustände markieren. Wörter lassen sich sofort, im Einzelschritt, als Animation und als ganze Liste prüfen; ein Knopf ergänzt alle fehlenden Übergänge in einen Trap-Zustand. Daneben stehen der Automat als 5-Tupel mit Übergangstabelle, eine Analyse (deterministisch? vollständig?) sowie der Export als PNG-Bild und als Datei bereit.
-
-## Was noch fehlt (geplant)
-
-Klone von Figuren, Listen, eigene Bausteine, wechselbare Bühnen-Hintergründe, Vollbild-Ansicht und Beispielsammlungen sind als Issues im Projekt erfasst und kommen in späteren Versionen.
+5. **Klone als Schwarm**: Eine Figur erzeugt am Rand laufend Klone, jeder Klon fällt und löscht sich am Boden.

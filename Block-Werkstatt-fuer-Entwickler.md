@@ -10,6 +10,9 @@ Diese Seite dokumentiert die technische Seite der Block-Werkstatt: Architektur, 
 | `templates/code_project.php` | Seiten-Gerüst der Block-Werkstatt: Werkzeugleiste, Bühne, Konsole, Formulare |
 | `public/assets/css/style.css` | Optik der Werkstatt (Sektion „Block-Werkstatt“), 8-Pixel-Raster, Farb-Variablen `--c` je Kategorie |
 | `src/Controllers/CodeController.php` | Serverseite: Anlegen von Block-Projekten, Speichern, Portierung |
+| `public/assets/js/pda.js` | Kellerautomat-Engine und Editor (DOM-frei, gleiche Bauart wie `automaton.js`) |
+| `public/assets/js/turing.js` | Turingmaschinen-Engine und Editor (DOM-frei) |
+| `public/assets/js/logic.js` | Schaltwerk-Engine und Editor (DOM-frei) |
 | `public/index.php` | Routen, u. a. `POST /werkstatt/code/blocks/port` |
 | `tools/ui-tests.js` | UI- und VM-Tests (headless, Node) |
 | `src/Support.php` | `ASSET_VERSION` (Cache-Busting für Assets) und `APP_VERSION` (semantische Version der Plattform) |
@@ -60,6 +63,18 @@ Die Runtime exponiert eine kleine API (`broadcast`, `setMouse`, `click`, …), d
 
 Klangerzeugung nutzt `AudioContext` mit Guard: Ohne Audio-Fähigkeit (Node-Tests) sind Ton-Blöcke reine Zustands-Änderungen ohne Fehler.
 
+### Klone (#132)
+
+`clone_create` legt eine Kopie einer Figur an (Kopie von Position, Richtung, Kostüm, Sichtbarkeit) und startet deren `when_clone`-Skripte. Jede Figur kennt `clones` und `_cloneOf`; die Obergrenze liegt bei 300 (`CLONE_LIMIT`), danach erzeugt `clone_create` still nichts mehr. `clone_delete` entfernt nur Klone (das Original ignoriert den Block). Klone sind normale Sprites in der Laufordnung, Klick-Tests treffen sie wie jede Figur.
+
+### Listen und eigene Bausteine (#137, #138)
+
+Listen sind Stringsammlungen pro Figur und Bühne (`sp.lists`, `prog.lists`), Grenze 30 (`LIMITS.lists`); die Blöcke sind `pro: true` und damit Experten-Sache. Eigene Bausteine: `proc_def` (Hut) definiert einen Namen, `proc_call` springt über `callproc` in die Skript-Definition, ein Rückkehr-Stapel (`retStack`, Grenze 64) macht Verschachtelung bis Tiefe 64 möglich und schützt vor Endlos-Rekursion; darüber stoppt der Aufruf mit Fehlerliste in `rt.errors`. Beides fließt in den Java-/Python-Generator ein (Methoden je Baustein).
+
+### Bühnen-Hintergründe, Vorlagen, Vollbild (#139, #142, #143)
+
+Hintergründe sind vier fest eingezeichnete Szenen (`BACKDROP_OPTIONS`: Papier, Sonnenaufgang, Meer, Wiese); `drawStage` malt sie als `blk-bg`-Canvas unter alle Figuren. Die Blöcke `backdrop_switch`/`backdrop_next` sind in der Kategorie Bühne (`stageOnly`) nur mit ausgewählter Bühne sichtbar. `TEMPLATES` enthält vier Beispielprogramme, die Vorlagen-Leiste (`blk-templates`) lädt sie per Klick als neue Skripte in den Editor. Der Vollbild-Knopf blendet den Editor aus und gibt der Bühne die volle Fläche (`blk-fullbox`).
+
 ## Editor und Drag & Drop
 
 `attach(doc)` nimmt ein beliebiges Dokument-ähnliches Objekt – der Editor redet nie direkt mit `document`, sondern über die übergebenen Elemente (`blk-ide`, `blk-cats`, `blk-pal`, `blk-help`, `blk-script`, `blk-sprites`, `blk-flag`, `blk-stop`, `blk-var-add`, `blk-pen`, `blk-ctr`, `blocks-save-form`, `blocks-json` …). Genau deshalb funktionieren die Tests ohne Browser.
@@ -94,6 +109,12 @@ Drei Hebel halten die Werkstatt auch in langen Sitzungen flüssig:
 
 Für endliche Automaten gibt es den Projekttyp „amt“ in der Code-Werkstatt (Vorlage: der mitgelieferte Automaten-Simulator). Die Datei `public/assets/js/automaton.js` folgt dem Muster der Block-Werkstatt: Die Engine (Zustände, Übergänge, Wort-Simulation mit Zustandsmengen für nichtdeterministische Automaten, Analyse von Determinismus und Vollständigkeit, Trap-Ergänzung `applyTrap`, Export) kennt kein DOM und exportiert sich als Modul; `attach(doc)` baut den Editor an ein Dokument-ähnliches Objekt. Gespeichert wird JSON über die Projektinfrastruktur, der Zugriff folgt den Regeln der Code-Werkstatt. 18 Tests (T114 bis T114r) decken Engine und Editor ab, der Marker `AMT_OK` verdrahtet das in der CI.
 
+Drei weitere Simulator-Werkstätten folgen derselben Bauart (Engine DOM-frei, `attach(doc)`, JSON-Speicherung über die Projektinfrastruktur, Startprojekt je Sprache in `CodeController.php`):
+
+* **Kellerautomat** (`pda.js`, Projekttyp „pda“): Breitensuche über Konfigurationen (Zustand × Kellerinhalt), Akzeptanz wahlweise per Endzustand oder leerem Keller, ε-Übergänge, Wortlisten-Prüfung und formale Beschreibung. Tests T117 bis T117p.
+* **Turingmaschine** (`turing.js`, Projekttyp „turing“): deterministische Maschine, Regeln (Zustand, gelesen, schreibe, Bewegung, Folgezustand), Einzelschritt-Knopf, Band-Anzeige mit Kopfposition. Achtung: Das rohe Beispielobjekt braucht ein `blank`-Feld, `tmRun` fällt auf `'_'` zurück. Tests T118 bis T118k.
+* **Schaltwerk** (`logic.js`, Projekttyp „logic“): Bausteine Schalter, Lampe, UND, ODER, NICHT, NAND, XOR, Takt, D-Flipflop; `evalCircuit` löst das Netz iterativ bis zum Fixpunkt, `tickCircuit`/`runCircuit` treiben getaktete Bausteine (D-FF übernimmt je Takt, kein Latch). Tests T119 bis T119p.
+
 ## Der Codegenerator
 
 `programToJava` und `programToPython` erzeugen aus dem Programmmodell vollständige, lauffähige Klassen-Dateien:
@@ -117,7 +138,7 @@ Die Buttons im Dialog: **Kopieren** (Clipboard-API), **Datei laden** (Blob-Downl
 Drei headless-Suiten laufen in Node:
 
 ```bash
-node tools/ui-tests.js        # Editor, VM, Konsole, Generator, Automaten (538 Tests)
+node tools/ui-tests.js        # Editor, VM, Konsole, Generator, Automaten, PDA, TM, Schaltwerk (608 Tests)
 node tools/java-vm-tests.js  # Java-VM der Code-Werkstatt (123 Tests)
 node tools/asm-vm-tests.js   # Assembler-VM (47 Tests)
 node .tools/phpcheck.js <datei>   # PHP-Syntax
@@ -132,7 +153,7 @@ Die UI-Tests nutzen ein `FakeDoc`/`FakeEl`-Modell ohne echtes DOM. Wichtige Rege
 
 ## Continuous Integration
 
-GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_SWITCH_OK`, `BLK_LEARN_OK`, `BLK_COLOR_OK`, `BLK_CONSOLE_OK`, `LEGAL_OK`, `AMT_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden.
+GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_SWITCH_OK`, `BLK_LEARN_OK`, `BLK_COLOR_OK`, `BLK_CONSOLE_OK`, `LEGAL_OK`, `AMT_OK` und die Runde-17-Gruppe `BLK_CLONE_OK`, `BLK_LIST_OK`, `BLK_PROC_OK`, `BLK_BACKDROP_OK`, `BLK_TPL_OK`, `BLK_FULL_OK`, `LEGAL_KIND_OK`, `PDA_OK`, `TM_OK`, `LC_OK`, `IBK_OPENBLK_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden (aktuell 73).
 
 Reihenfolge bei einem Feature: implementieren, Tests grün, `ASSET_VERSION` hochzählen, Marker in beiden Workflow-Dateien an allen Stellen ergänzen (Grep-Zeile, FAILED-Kette, beide DIAG-Zeilen), Paar-Kopie synchronisieren, pushen, CI grün abwarten.
 
@@ -160,4 +181,4 @@ Mit `pro: true` wäre er nur im Expertenmodus sichtbar. Ein `c`-Block bekommt `{
 
 ## Offene Punkte
 
-Als Issues erfasst und noch nicht umgesetzt: Klone (#132), Listen (#137), eigene Bausteine (#138), Bühnen-Hintergründe (#139), Beispielprogramm-Vorlagen (#142), Vollbild-Ansicht (#143).
+Die Features aus Runde 17 sind umgesetzt: Klone (#132), Listen (#137), eigene Bausteine (#138), Bühnen-Hintergründe (#139), Beispielprogramm-Vorlagen (#142), Vollbild (#143), die InfoBook-Arbeiten (#94 bis #96) und die Simulator-Werkstätten (#164 bis #166). Neue Ideen und Fehler werden als Issues im Projekt erfasst.
