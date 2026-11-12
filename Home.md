@@ -12,6 +12,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | Werkstatt | Kurzbeschreibung |
 | --- | --- |
 | Block-Werkstatt | Visuelles Programmieren mit Blöcken, Bühne, Figuren; Code-Ansicht und Portierung nach Java/Python |
+| Automaten | Endliche Automaten zeichnen, Wörter prüfen, Übergangstabelle und Trap-Zustand |
 | HTML-Werkstatt | Webseiten schreiben und direkt im Browser betrachten |
 | Python-Werkstatt | Python-Programme im Browser bearbeiten |
 | Java-IDE | Java-Projekte mit Grafik-API, Konsole und Diagramm-Sicht |

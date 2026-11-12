@@ -72,7 +72,9 @@ Drag & Drop seit Version 0.15:
 
 ## Lernmodus und Expertenmodus
 
-Zwei Schalter wirken zusammen: `expertMode` (gemerkt in `localStorage` unter `blk.expert`, mit try/catch) und das `pro: true`-Flag am Block. `renderPalette` filtert Pro-Blöcke im Lernmodus aus, `applyMode` zeigt die Knöpfe für Code-Ansicht und Konsole nur im Expertenmodus. Blöcke, die ein Skript nutzen, verschwinden nicht: Das Filter betrifft nur die Palette.
+In der Werkstattleiste sitzt ein segmentierter Schalter (`switchMode`): Lernmodus links, Expertenmodus rechts, die aktive Seite farbig hervorgehoben. Standard ist der Lernmodus. Die Wahl wird je Konto gespeichert: `POST /einstellungen/werkstattmodus` schreibt den Schlüssel `blk_mode` in die persönlichen Einstellungen (`user_prefs`, CSRF-geprüft); der Browser-Speicher (`localStorage`, Schlüssel `blk.expert`) dient als Fallback. Das Template übergibt den gespeicherten Modus beim Laden (`data-blk-mode` an der Werkstatt-Wurzel).
+
+Drei Filter wirken zusammen: das `pro: true`-Flag am Block, die Stufen-Markierung der Kategorie (`catAllowed`: Variablen und die Nachrichten-Blöcke nur im Expertenmodus) sowie `renderPalette`/`applyMode`, die im Lernmodus Palette, Kategorie-Knöpfe, Code-Knopf, Konsole und das Anlegen von Variablen ausblenden. Blöcke, die ein Skript nutzt, verschwinden nicht: Das Filter betrifft nur die Palette.
 
 Die Kategorie-Knöpfe tragen die Kategorie-Farbe direkt (`style.background = cat.color`), die Blöcke greifen über die CSS-Variable `--c` auf dieselbe Farbe zurück.
 
@@ -87,6 +89,10 @@ Drei Hebel halten die Werkstatt auch in langen Sitzungen flüssig:
 * **Ziehen ohne Reflow**: Der Geist-Block beim Ziehen folgt dem Zeiger per `transform: translate(...)` statt über `left`/`top`. CSS-Layout-Eigenschaften lösen pro Mausbewegung einen Bildaufbau (Reflow) aus, `transform` wird dagegen vom Compositor erledigt; ergänzend setzt die Geist-Klasse `will-change: transform`.
 * **Blasenbreiten-Cache**: `drawStage` misst die Textbreite einer Sprechblase (`measureText`, teuer) nur noch, wenn sich der Blasentext geändert hat. Der Cache hängt als `_bubW`/`_bubTxt` am Figur-Objekt; Felder mit führendem Unterstrich werden beim Speichern herausgefiltert.
 * **Protokoll-Deckel**: Die Konsole entfernt Zeilen über 200 hinaus sofort beim Anhängen.
+
+## Die Automaten-Werkstatt
+
+Für endliche Automaten gibt es den Projekttyp „amt“ in der Code-Werkstatt (Vorlage: der mitgelieferte Automaten-Simulator). Die Datei `public/assets/js/automaton.js` folgt dem Muster der Block-Werkstatt: Die Engine (Zustände, Übergänge, Wort-Simulation mit Zustandsmengen für nichtdeterministische Automaten, Analyse von Determinismus und Vollständigkeit, Trap-Ergänzung `applyTrap`, Export) kennt kein DOM und exportiert sich als Modul; `attach(doc)` baut den Editor an ein Dokument-ähnliches Objekt. Gespeichert wird JSON über die Projektinfrastruktur, der Zugriff folgt den Regeln der Code-Werkstatt. 18 Tests (T114 bis T114r) decken Engine und Editor ab, der Marker `AMT_OK` verdrahtet das in der CI.
 
 ## Der Codegenerator
 
@@ -111,7 +117,7 @@ Die Buttons im Dialog: **Kopieren** (Clipboard-API), **Datei laden** (Blob-Downl
 Drei headless-Suiten laufen in Node:
 
 ```bash
-node tools/ui-tests.js        # Editor, VM, Konsole, Generator (508 Tests)
+node tools/ui-tests.js        # Editor, VM, Konsole, Generator, Automaten (538 Tests)
 node tools/java-vm-tests.js  # Java-VM der Code-Werkstatt (123 Tests)
 node tools/asm-vm-tests.js   # Assembler-VM (47 Tests)
 node .tools/phpcheck.js <datei>   # PHP-Syntax
@@ -126,7 +132,7 @@ Die UI-Tests nutzen ein `FakeDoc`/`FakeEl`-Modell ohne echtes DOM. Wichtige Rege
 
 ## Continuous Integration
 
-GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_DRAGVIS_OK`, `BLK_CONSOLE_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden.
+GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_SWITCH_OK`, `BLK_LEARN_OK`, `BLK_COLOR_OK`, `BLK_CONSOLE_OK`, `LEGAL_OK`, `AMT_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden.
 
 Reihenfolge bei einem Feature: implementieren, Tests grün, `ASSET_VERSION` hochzählen, Marker in beiden Workflow-Dateien an allen Stellen ergänzen (Grep-Zeile, FAILED-Kette, beide DIAG-Zeilen), Paar-Kopie synchronisieren, pushen, CI grün abwarten.
 

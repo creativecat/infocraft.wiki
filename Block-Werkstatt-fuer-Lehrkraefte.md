@@ -17,10 +17,10 @@ Besonderheit gegenüber anderen Block-Editoren: Das fertige Block-Programm kann 
 
 ## Lernmodus und Expertenmodus
 
-Über der Block-Sammlung schaltet ein Knopf zwischen zwei Stufen um (die Auswahl wird im Browser gemerkt):
+In der Werkstattleiste schaltet ein zweiteiliger Schalter zwischen den Stufen um; die aktive Seite ist farbig hervorgehoben. Die Wahl wird je Konto gespeichert und gilt damit auch am anderen Gerät, der Lernmodus ist der Standard:
 
-* **🧠 Lernmodus** (Standard): Nur die Grundbausteine. Jede Kategorie zeigt genau die Blöcke, die für die ersten eigenen Programme nötig sind.
-* **🎓 Expertenmodus**: Zusätzlich die erweiterten Blöcke, der Knopf für die Java-/Python-Ansicht und die Konsole zum Steuern der Figuren per Textbefehl.
+* **🧠 Lernmodus** (Standard): Nur die Grundbausteine, ohne Variablen und Nachrichten. Jede Kategorie zeigt genau die Blöcke, die für die ersten eigenen Programme nötig sind.
+* **🎓 Expertenmodus**: Zusätzlich Variablen, Nachrichten, die erweiterten Blöcke, der Knopf für die Java-/Python-Ansicht und die Konsole zum Steuern der Figuren per Textbefehl.
 
 Die Begriffe sind bewusst wertschätzend gewählt: Niemand ist „Anfänger“, der Lernmodus ist der normale Modus, und der Expertenmodus ist ein Ziel, das man sich erarbeitet.
 
@@ -48,9 +48,9 @@ Blöcke mit runder Kopf-Spitze starten Skripte.
 | --- | --- | --- |
 | Wenn ▶ angeklickt wird | 🧠 | Startet beim Klick auf den Start-Knopf |
 | Wenn Taste `Leertaste` gedrückt wird | 🧠 | Startet bei Tastendruck (auch Buchstaben und Ziffern) |
-| Wenn ich `Nachricht 1` erhalte | 🧠 | Startet, wenn jemand diese Nachricht sendet |
+| Wenn ich `Nachricht 1` erhalte | 🎓 | Startet, wenn jemand diese Nachricht sendet |
 | Wenn ich angeklickt werde | 🧠 | Startet bei Klick auf die Figur auf der Bühne |
-| sende `Nachricht 1` | 🧠 | Startet alle Empfänger-Skripte dieser Nachricht |
+| sende `Nachricht 1` | 🎓 | Startet alle Empfänger-Skripte dieser Nachricht |
 | sende `Nachricht 1` und warte | 🎓 | Wie senden, wartet aber bis alle Empfänger fertig sind |
 
 ### Bewegung (blau)
@@ -129,9 +129,9 @@ Blöcke mit runder Kopf-Spitze starten Skripte.
 | Buchstabe `1` von `Hallo` (Pille) | 🎓 | Einzelner Buchstabe |
 | Länge von `Hallo` (Pille) | 🎓 | Textlänge |
 
-### Variablen (pink)
+### Variablen (pink, nur 🎓)
 
-Über „Neue Variable“ entstehen eigene Werte mit „setze auf“, „ändere um“ und einer Pille zum Abfragen, im Lernmodus und Expertenmodus identisch.
+Die Kategorie Variablen erscheint nur im Expertenmodus. Über „Neue Variable“ entstehen eigene Werte mit „setze auf“, „ändere um“ und einer Pille zum Abfragen.
 
 ### Stift (oliv)
 
@@ -177,9 +177,13 @@ Mit dem Figurennamen als Präfix steuert man gezielt: `robo.gehe 50` bewegt nur 
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
-2. **Nachrichten**: Zwei Figuren, eine sendet `Nachricht 1`, die andere empfängt und antwortet (Vorbote von Ereignis-orientierter Programmierung).
+2. **Nachrichten** (Expertenmodus): Zwei Figuren, eine sendet `Nachricht 1`, die andere empfängt und antwortet (Vorbote von Ereignis-orientierter Programmierung).
 3. **Von Blöcken zu Objekten**: Ein fertiges Block-Programm in der Code-Ansicht öffnen und die Klassen den Figuren zuordnen lassen. Dann in der Java- oder Python-Werkstatt weiterarbeiten.
 4. **Konsole als Kleingruppen-Plenum**: Positionen abfragen (`info`), gezielt steuern, Ergebnisse vorhersagen lassen.
+
+## Die Automaten-Werkstatt
+
+Für das Thema „Formale Sprachen und endliche Automaten“ (Oberstufe) hat die Code-Werkstatt einen eigenen Projekttyp **Automaten**: Zustände zeichnen, benennen und verschieben, Übergänge mit Eingabezeichen beschriften, Start- und Endzustände markieren. Wörter lassen sich sofort, im Einzelschritt, als Animation und als ganze Liste prüfen; ein Knopf ergänzt alle fehlenden Übergänge in einen Trap-Zustand. Daneben stehen der Automat als 5-Tupel mit Übergangstabelle, eine Analyse (deterministisch? vollständig?) sowie der Export als PNG-Bild und als Datei bereit.
 
 ## Was noch fehlt (geplant)
 
