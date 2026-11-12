@@ -10,6 +10,7 @@ Diese Seite dokumentiert die technische Seite der Block-Werkstatt: Architektur, 
 | `templates/code_project.php` | Seiten-Gerüst der Block-Werkstatt: Werkzeugleiste, Bühne, Konsole, Formulare |
 | `public/assets/css/style.css` | Optik der Werkstatt (Sektion „Block-Werkstatt“), 8-Pixel-Raster, Farb-Variablen `--c` je Kategorie |
 | `src/Controllers/CodeController.php` | Serverseite: Anlegen von Block-Projekten, Speichern, Portierung |
+| `public/assets/js/amt-tools.js` | Gemeinsamer Werkzeugkasten der Automaten-Werkstätten: Historie (Undo/Redo), Ansicht (Zoom, Einpassen, Schieben), PNG-Export, Abspiel-Timer, Übergangs-Tabelle (`IC_AMT_TOOLS`) |
 | `public/assets/js/pda.js` | Kellerautomat-Engine und Editor (DOM-frei, gleiche Bauart wie `automaton.js`) |
 | `public/assets/js/turing.js` | Turingmaschinen-Engine und Editor (DOM-frei) |
 | `public/assets/js/logic.js` | Schaltwerk-Engine und Editor (DOM-frei) |
@@ -138,7 +139,7 @@ Die Buttons im Dialog: **Kopieren** (Clipboard-API), **Datei laden** (Blob-Downl
 Drei headless-Suiten laufen in Node:
 
 ```bash
-node tools/ui-tests.js        # Editor, VM, Konsole, Generator, Automaten, PDA, TM, Schaltwerk (608 Tests)
+node tools/ui-tests.js        # Editor, VM, Konsole, Generator, Automaten, PDA, TM, Schaltwerk, InfoBook-HTML, Werkzeugkasten (647 Tests)
 node tools/java-vm-tests.js  # Java-VM der Code-Werkstatt (123 Tests)
 node tools/asm-vm-tests.js   # Assembler-VM (47 Tests)
 node .tools/phpcheck.js <datei>   # PHP-Syntax
@@ -153,7 +154,7 @@ Die UI-Tests nutzen ein `FakeDoc`/`FakeEl`-Modell ohne echtes DOM. Wichtige Rege
 
 ## Continuous Integration
 
-GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_SWITCH_OK`, `BLK_LEARN_OK`, `BLK_COLOR_OK`, `BLK_CONSOLE_OK`, `LEGAL_OK`, `AMT_OK` und die Runde-17-Gruppe `BLK_CLONE_OK`, `BLK_LIST_OK`, `BLK_PROC_OK`, `BLK_BACKDROP_OK`, `BLK_TPL_OK`, `BLK_FULL_OK`, `LEGAL_KIND_OK`, `PDA_OK`, `TM_OK`, `LC_OK`, `IBK_OPENBLK_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden (aktuell 73).
+GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_SWITCH_OK`, `BLK_LEARN_OK`, `BLK_COLOR_OK`, `BLK_CONSOLE_OK`, `LEGAL_OK`, `AMT_OK` die Runde-17-Gruppe `BLK_CLONE_OK`, `BLK_LIST_OK`, `BLK_PROC_OK`, `BLK_BACKDROP_OK`, `BLK_TPL_OK`, `BLK_FULL_OK`, `LEGAL_KIND_OK`, `PDA_OK`, `TM_OK`, `LC_OK`, `IBK_OPENBLK_OK` sowie die Runde-18-Gruppe `C_KIND_OK`, `OV_BOX_OK`, `LEGAL_DEF_OK`, `AMT_TOOLS_OK`, `PDA_PAR_OK`, `TM_PAR_OK`, `IBK_HTML_OK`, `AMT_PAL_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden (aktuell 74).
 
 Reihenfolge bei einem Feature: implementieren, Tests grün, `ASSET_VERSION` hochzählen, Marker in beiden Workflow-Dateien an allen Stellen ergänzen (Grep-Zeile, FAILED-Kette, beide DIAG-Zeilen), Paar-Kopie synchronisieren, pushen, CI grün abwarten.
 
@@ -181,4 +182,13 @@ Mit `pro: true` wäre er nur im Expertenmodus sichtbar. Ein `c`-Block bekommt `{
 
 ## Offene Punkte
 
-Die Features aus Runde 17 sind umgesetzt: Klone (#132), Listen (#137), eigene Bausteine (#138), Bühnen-Hintergründe (#139), Beispielprogramm-Vorlagen (#142), Vollbild (#143), die InfoBook-Arbeiten (#94 bis #96) und die Simulator-Werkstätten (#164 bis #166). Neue Ideen und Fehler werden als Issues im Projekt erfasst.
+Die Features aus Runde 17 sind umgesetzt: Klone (#132), Listen (#137), eigene Bausteine (#138), Bühnen-Hintergründe (#139), Beispielprogramm-Vorlagen (#142), Vollbild (#143), die InfoBook-Arbeiten (#94 bis #96) und die Simulator-Werkstätten (#164 bis #166). Runde 18 ist ebenfalls abgeschlossen: Projekt-Icons und Übersichts-Kästen (#168, #169), das Projektart-Feld (#170), die Mustervorlage für Impressum und Datenschutz (#171), die Funktionsparität der Automaten-Werkstätten mit dem gemeinsamen Werkzeugkasten `amt-tools.js` (#172), der InfoBook-HTML-Baustein (#173) und der Farbwert-Fix der Automaten-Werkstatt (#174). Neue Ideen und Fehler werden als Issues im Projekt erfasst.
+
+## Runde 18: Technische Notizen
+
+* **Projektart (`kind`)**: `createProject` in der `CodeController.php` nimmt einen `kind`-Parameter und leitet Typ und Sprache ab (html wird zu type html, alles andere zu type code). Der alte Weg über `language` bleibt für Abwärtskompatibilität und die CI-Smoke-Prüfung erhalten (Marker `BLK_NEW_OK`).
+* **Icons und Art-Texte**: `ic_proj_icon()` und `ic_proj_kind()` in `src/Support.php` zentralisieren Symbol und Anzeigename je Projektart; die Übersicht (`templates/code_overview.php`) baut die Zeilen über die Hilfsfunktion `ic_proj_row()`.
+* **Rechtliches**: `ic_legal_defaults()` hält die Mustertexte (MStV, DSGVO), `ic_legal_field()` mischt eigene Angabe und Muster. HomeController und AdminController rufen beide auf.
+* **InfoBook-HTML**: `window.IC_HTML_RENDER(box, src)` baut den Sandbox-iframe (`allow-scripts allow-forms`, bewusst ohne `allow-same-origin`); der Lesemodus-Boot füllt `.icv-html-frame`-Boxen aus dem versteckten `.icv-html-src`.
+* **Farbwert-Fix (#174)**: Die Werkstatt las ihre Palette aus CSS-Variablen (`--paper` und weitere). Die Fallback-Suche lief mit dem Variablennamen (`--hl-line`) auf Objektschlüssel ohne Bindestriche (`hlLine`) und ergab `undefined`; SVG füllt bei ungültigem `fill` automatisch schwarz. Fix: Schlüsselumsetzung Bindestrich zu CamelCase und die Farbwerte stehen jetzt zentral in `:root` von `style.css`. Regressionstests simulieren den Browser mit eigenem `getComputedStyle` (T122-Serie). Merksatz: Node-Tests haben kein `getComputedStyle`, Browser-Verzweigungen brauchen deshalb eigene Tests.
+* **Werkzeugkasten**: `amt-tools.js` exportiert `makeHistory` (commit-after-change mit Baseline-Commit), `makeView` (viewBox auf dem svg-Element), `exportPng` (Blob/Image-Guards), `makePlayer` (erster Schritt synchron, dann Interval) und `deltaTable`.

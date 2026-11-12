@@ -195,6 +195,8 @@ Drei weitere Simulator-Werkstätten ergänzen die Reihe (jeweils mit Startprojek
 * **Turingmaschine** (Informatik 13, Grenzen der Berechenbarkeit): Regeln aus Zustand, gelesenem und geschriebenem Zeichen, Bewegung und Folgezustand. Wörter am Stück oder Schritt für Schritt prüfen, das Band bleibt sichtbar. Startprojekt: Binär-Inkrement (1011 wird zu 1100).
 * **Schaltwerk** (Digitaltechnik): Schalter, Lampen, UND, ODER, NICHT, NAND, XOR, Takt und D-Flipflop platzieren und verdrahten. Das Netz wird live ausgewertet, der Takt-Knopf treibt Flipflops an. Startprojekt: Halbaddierer.
 
+Seit Version 0.18.0 nutzen Kellerautomat und Turingmaschine dieselben Knöpfe wie der endliche Automat: Rückgängig und Wiederherstellen, Vergrößern, Verkleinern, Einpassen, Bild-Export und Abspielen. Beide zeigen ihre formale Beschreibung als Tupel mit Übergangstabelle; die Turingmaschine prüft zusätzlich mehrere Wörter auf einmal und warnt, wenn die Regeln nicht deterministisch sind. Die gemeinsamen Funktionen sind einmal umgesetzt und werden von allen Werkstätten benutzt.
+
 ## Neue Funktionen der Block-Werkstatt (0.17.0)
 
 * **Klone**: Figuren vervielfältigen, jeder Klon läuft sein eigenes Skript („Wenn ich als Klon gestartet werde“), Obergrenze 300 Klone.
@@ -204,7 +206,15 @@ Drei weitere Simulator-Werkstätten ergänzen die Reihe (jeweils mit Startprojek
 * **Vorlagen**: Fertige Beispielprogramme (Roboter-Dialog, Zeichner, Verfolger) per Klick in den Editor laden.
 * **Vollbild**: Die Bühne als große Präsentationsfläche, ein Klick blendet den Editor aus.
 
-Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellungen; die Betreiber-Art (Schule oder Privatperson) passt die Texte automatisch an.
+Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellungen; die Betreiber-Art (Schule oder Privatperson) passt die Texte automatisch an. Seit Version 0.18.0 steht eine gut recherchierte Mustervorlage als Vorgabetext bereit: Pflichtangaben nach § 18 Abs. 2 MStV je Betreiber-Art, Katalog der verarbeiteten Daten, Rechtsgrundlagen nach Art. 6 DSGVO, Hinweise zur Speicherdauer, Betroffenenrechte nach Art. 15 bis 21 DSGVO und das Beschwerderecht bei der Datenschutz-Aufsicht (BayLDA). Das Formular zeigt die Muster bereits vorbefüllt; eigene Angaben überschreiben jeweils nur das passende Feld.
+
+## Neu in Runde 18 (0.18.0)
+
+* **Übersicht**: Drei Kästen oben (Neues Projekt, Neuer Ordner, Verteilen), darunter die Liste der Ordner und Projekte in voller Breite. Beim Anlegen fragt InfoCraft nur noch eine **Projektart** ab (Java-Programm, Python-Programm, Assembler, HTML-Seite, Blöcke, Automat, Kellerautomat, Turingmaschine, Schaltwerk); die doppelte Abfrage aus Programmiersprache und Art entfällt.
+* **Projektsymbole**: Jede Projektart zeigt ihr eigenes Symbol, auch die Simulatoren (Automat, Kellerautomat, Turingmaschine, Schaltwerk) statt des Python-Symbols.
+* **InfoBook-HTML-Baustein**: Neben dem Java- und dem SQL-Fenster gibt es einen dritten Baustein für eigene HTML-Seiten, zum Beispiel Eingabemasken. Der Quelltext läuft in einer abgeschotteten Vorschau (Skripte und Formulare erlaubt, kein Zugriff auf die Plattform). Damit lässt sich eine Projektarbeit-Seite bauen: Eingabemaske (HTML), Verarbeitung (Java) und Datenausgabe (SQL) auf einer Seite.
+* **Kellerautomat und Turingmaschine**: Funktionsparität mit dem endlichen Automaten (siehe Abschnitt Automaten-Werkstatt).
+* **Behoben**: Im endlichen Automaten erschienen die Zustandskreise im Browser als schwarze Fläche; die Farbwerte der Werkstatt sind jetzt zentral im Stylesheet definiert.
 
 ## Unterrichtsideen
 
