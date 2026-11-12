@@ -23,7 +23,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, auch Anwendungen wie ein Shop |
 | Quiz | Quiz-Baukasten mit Auswertung |
 | Aufgaben & Katalog | Aufgaben verwalten, Klassen zuweisen, korrigieren, bewerten |
-| InfoBook | Interaktive, medienreiche Lernseiten; Bausteine für Java, SQL und eigene HTML-Eingabemasken auf einer Seite; Präsentationsmodus mit einstellbarem Folienwechsel |
+| InfoBook | Interaktive, medienreiche Lernseiten; Bausteine für Java, SQL und eigene HTML-Eingabemasken auf einer Seite; Präsentationsmodus mit schrittweisem Einblenden der Elemente |
 | Diagramme | Struktur-, Datenfluss- und Klassendiagramme im Browser |
 | Wiki | Kuratierte Lernseiten innerhalb der Plattform |
 
@@ -67,14 +67,12 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Buch-Link startet direkt auf der zuletzt besuchten Seite, ohne Verlauf auf der ersten Seite des Buchs.
 * Der Ein-/Ausklapp-Knopf der Navigation ist ein dezenter Icon-Knopf im Stil der Kopfzeile.
 
-## Neu in 0.22.0
+## Neu in 0.23.0
 
-* Die Abschnitte in der InfoBook-Navigation sind aufklappbar; InfoCraft merkt sich den Zustand je Abschnitt im Browser.
-* Das Eingabefeld "Neue Seite" steht genau einmal, egal wie viele Abschnitte geöffnet sind; der Buchpaket-Import sitzt an fester Stelle unten in der Navigation.
-* Leere Abschnitte zeigen dasselbe Karten-Design wie gefüllte, mit einer Platzhalter-Karte.
-* Der Präsentationsmodus blendet die Elemente einer Seite einzeln per Klick ein (Leertaste oder Pfeiltaste rechts), statt automatisch weiterzuschalten; Pfeiltaste links blendet rückwärts aus.
-* Die Vorschau einer InfoBook-Seite öffnet im gleichen Fenster.
-* Die Klassenkarte im Diagramm-Baustein des InfoBook zeigt einen echten UML-Kasten mit Attributen und Methoden, im Editor und im Lesemodus.
+* Im Bearbeitungsmodus einer InfoBook-Seite legt der Kontextbereich für jedes Element fest, in welchem Schritt es erscheint (gleiche Nummern erscheinen gemeinsam) und mit welcher Animation es einblendet: weich, von unten, von links oder als Zoom. Die Anzeige "Schritt X / Y" nennt den Fortschritt, und die Folie passt in den Bildschirm, statt zu übergroß zu scrollen.
+* Das Ein-/Ausklapp-Icon der InfoBook-Navigation zeigt "«" und "»" statt des bisherigen Hamburger-Icons, das die Hauptnavigation daneben weiterhin nutzt.
+* Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
+* Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
 ## Zielgruppe
 

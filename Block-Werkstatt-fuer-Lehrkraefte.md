@@ -239,6 +239,12 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Vorschau**: öffnet im gleichen Fenster statt in einem neuen.
 * **Klassenkarte**: Der Klassen-Baustein im Diagramm-Editor zeigt einen echten UML-Kasten mit Attributen und Methoden, auch im Lesemodus einer InfoBook-Seite.
 
+## Neu in Runde 23 (0.23.0)
+
+* **Präsentation mit Regie**: Im Bearbeitungsmodus einer InfoBook-Seite bekommt jedes Element eine Schrittnummer und eine Einblend-Animation (weich, von unten, von links, Zoom). Gleiche Nummern erscheinen gemeinsam; Klick, Leertaste oder Pfeiltaste rechts blenden den nächsten Schritt ein, Pfeiltaste links blendet ihn wieder aus. Die Anzeige "Schritt X / Y" zeigt den Fortschritt, und die Folie passt in den Bildschirm.
+* **Beispiel-Buchpakete**: Zwei fertige Pakete für Informatik 9 ("if-Anweisungen in Java", 11 Seiten, und "Vererbung in Java", 10 Seiten) liegen im Repository unter docs/beispielpakete und lassen sich über den Buchpaket-Import in jedem InfoBook anlegen; beide nutzen die neuen Schritte und Animationen und passen zu den Website-Präsentationen.
+* **Kleinigkeiten**: Das Ausklapp-Icon der InfoBook-Navigation zeigt "«" und "»" statt des Hamburger-Icons; der Hinweis "Freie Fläche" im Editor ist entfallen.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
