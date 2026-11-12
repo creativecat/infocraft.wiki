@@ -216,6 +216,13 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Kellerautomat und Turingmaschine**: Funktionsparität mit dem endlichen Automaten (siehe Abschnitt Automaten-Werkstatt).
 * **Behoben**: Im endlichen Automaten erschienen die Zustandskreise im Browser als schwarze Fläche; die Farbwerte der Werkstatt sind jetzt zentral im Stylesheet definiert.
 
+## Neu in Runde 19 (0.19.0)
+
+* **Code-Werkstatt**: „Projekt verteilen“ sitzt jetzt als aufklappbarer Knopf oben rechts; neue Ordner legt man direkt bei der Ordnerliste an, wahlweise auf der Hauptebene oder als Unterordner.
+* **Präsentationsmodus im InfoBook**: Jedes InfoBook lässt sich als Folien-Show abspielen, mit einstellbarem Folienwechsel (5, 10, 15 oder 30 Sekunden), Fortschrittsbalken und Tastatursteuerung. Das frühere eigene Modul Präsentationen ist entfallen.
+* **Nutzerverwaltung**: Lehrkräfte sehen nur noch die Konten ihrer eigenen Klassen; der CSV-Import und die Startkarten „Jahrgangsstufe 10“ und „Systemstatus“ sind der Administration vorbehalten.
+* **Admin-Einstellungen**: Der Demo-Modus lässt sich dort ein- und ausschalten, eine Ankündigung wird allen auf der Startseite angezeigt.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.

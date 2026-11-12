@@ -23,8 +23,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, auch Anwendungen wie ein Shop |
 | Quiz | Quiz-Baukasten mit Auswertung |
 | Aufgaben & Katalog | Aufgaben verwalten, Klassen zuweisen, korrigieren, bewerten |
-| Präsentationen | Folien-Ansichten mit Moderationsmodus für den Unterricht |
-| InfoBook | Interaktive, medienreiche Lernseiten; Bausteine für Java, SQL und eigene HTML-Eingabemasken auf einer Seite |
+| InfoBook | Interaktive, medienreiche Lernseiten; Bausteine für Java, SQL und eigene HTML-Eingabemasken auf einer Seite; Präsentationsmodus mit einstellbarem Folienwechsel |
 | Diagramme | Struktur-, Datenfluss- und Klassendiagramme im Browser |
 | Wiki | Kuratierte Lernseiten innerhalb der Plattform |
 
@@ -40,12 +39,20 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 
 ## Neu in 0.18.0
 
-* Die Übersicht der Code-Werkstatt gliedert sich in drei Kästen oben (Neues Projekt, Neuer Ordner, Verteilen) und die Liste der Ordner und Projekte darunter in voller Breite.
+* Die Übersicht der Code-Werkstatt gliedert ihre Aktionen in Kästen und zeigt die Liste der Ordner und Projekte darunter in voller Breite.
 * Beim Anlegen eines Projekts fragt InfoCraft nur noch eine Projektart ab (von Java-Programm bis Schaltwerk), statt doppelt nach Programmiersprache und Art.
 * Jede Projektart zeigt ihr eigenes Symbol in der Liste, auch die Simulatoren.
 * Kellerautomat und Turingmaschine haben jetzt dieselben Funktionen wie der endliche Automat: Rückgängig, Wiederherstellen, Zoom, Einpassen, Bild-Export und Abspielen, dazu die formale Beschreibung mit Übergangstabelle.
 * Das InfoBook hat einen Baustein für eigene HTML-Seiten (z. B. Eingabemasken), der in einer abgeschotteten Vorschau läuft und sich mit Java- und SQL-Fenstern kombinieren lässt.
 * Behoben: Die Zustandskreise des endlichen Automaten erschienen im Browser als schwarze Fläche (ungültige Farbwerte, siehe Entwickler-Seite).
+
+## Neu in 0.19.0
+
+* Die Code-Werkstatt hat den Knopf **Projekt verteilen** als aufklappbaren Knopf oben rechts; neue Ordner legt man direkt bei der Ordnerliste an, auch auf der Hauptebene, Unterordner gibt es weiterhin am jeweiligen Ordner.
+* Der **Präsentationsmodus** ist jetzt Teil des InfoBook: Folienwechsel von 5, 10, 15 oder 30 Sekunden, Fortschrittsbalken und Tastatursteuerung. Das eigene Modul Präsentationen ist entfallen, bestehende Decks bleiben über ihre Direktlinks erreichbar.
+* Der **Demo-Modus** lässt sich in den Admin-Einstellungen ein- und ausschalten; dort gibt es zusätzlich eine **Ankündigung**, die allen auf der Startseite angezeigt wird.
+* Rechte sind geschärft: Der CSV-Import und die Bereiche „Jahrgangsstufe 10“ und „Systemstatus“ auf der Startseite sehen nur Admins, Lehrkräfte sehen in der Nutzerverwaltung nur ihre eigenen Klassen.
+* Das Impressum zeigt die Anbieterangaben als strukturierte Tabelle (Angaben gemäß § 5 DDG).
 
 ## Zielgruppe
 
