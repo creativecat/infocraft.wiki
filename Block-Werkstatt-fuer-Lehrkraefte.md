@@ -227,6 +227,10 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 
 * **InfoBook-Navigation**: Die linke Seitenleiste zeigt nur noch die Seiten des gewählten Abschnitts; das Eingabefeld für eine neue Seite steht einmal am Ende der Liste. Der gewählte Abschnitt ist hervorgehoben, weitere Abschnitte und „Neuer Abschnitt“ (aufklappbar) bleiben erreichbar.
 
+## Neu in Runde 21 (0.21.0)
+
+* **InfoBook**: Buchansicht und Seitenansicht sehen jetzt gleich aus; eine Breadcrumb (Buch › Abschnitt › Seite) zeigt den Standort, und der Buch-Link öffnet direkt die zuletzt besuchte Seite. Die Verwaltung (Buchpaket importieren, Abschnitt löschen) sitzt in der Abschnittsansicht im Hauptbereich.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.

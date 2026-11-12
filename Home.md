@@ -60,6 +60,13 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der aktive Abschnitt ist als Beschriftung hervorgehoben, die übrigen Abschnitte bleiben als Verweise erreichbar; „Neuer Abschnitt“ ist aufklappbar.
 * Eigene Bereiche anderer Konten sind für Schülerinnen und Schüler nicht mehr in der Navigation sichtbar.
 
+## Neu in 0.21.0
+
+* Die Buchansicht und die Seitenansicht eines InfoBooks sehen jetzt gleich aus: beide nutzen dieselbe Kopfzeile und dieselbe Seitennavigation.
+* Eine Breadcrumb (Buch › Abschnitt › Seite) zeigt jederzeit, wo man sich im InfoBook befindet; der Abschnittseintrag öffnet die Abschnittsansicht mit Karten für alle Seiten.
+* Der Buch-Link startet direkt auf der zuletzt besuchten Seite, ohne Verlauf auf der ersten Seite des Buchs.
+* Der Ein-/Ausklapp-Knopf der Navigation ist ein dezenter Icon-Knopf im Stil der Kopfzeile.
+
 ## Zielgruppe
 
 * **Lehrkräfte** starten mit der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].
