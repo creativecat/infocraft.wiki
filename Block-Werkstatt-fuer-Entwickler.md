@@ -1,0 +1,157 @@
+# Block-Werkstatt für Entwickler
+
+Diese Seite dokumentiert die technische Seite der Block-Werkstatt: Architektur, Programmformat, Runtime, Codegenerator, Tests und Release-Ablauf. Didaktik und Bedienung stehen auf der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].
+
+## Dateien im Überblick
+
+| Datei | Rolle |
+| --- | --- |
+| `public/assets/js/block-editor.js` | Registry, Editor, Runtime (VM), Codegenerator. Alles in einer Datei, als headless-fähiges Modul und `window.IC_BLOCKS` exportiert |
+| `templates/code_project.php` | Seiten-Gerüst der Block-Werkstatt: Werkzeugleiste, Bühne, Konsole, Formulare |
+| `public/assets/css/style.css` | Optik der Werkstatt (Sektion „Block-Werkstatt“), 8-Pixel-Raster, Farb-Variablen `--c` je Kategorie |
+| `src/Controllers/CodeController.php` | Serverseite: Anlegen von Block-Projekten, Speichern, Portierung |
+| `public/index.php` | Routen, u. a. `POST /werkstatt/code/blocks/port` |
+| `tools/ui-tests.js` | UI- und VM-Tests (headless, Node) |
+| `src/Support.php` | `ASSET_VERSION` (Cache-Busting für Assets) und `APP_VERSION` (semantische Version der Plattform) |
+
+## Architektur
+
+Die Werkstatt folgt einem Vier-Schichten-Modell in einer Datei:
+
+1. **Registry** (`CATS`, `BLOCKS`): Kategorien mit Farbe, Blöcke mit Form (`kind`), Textbausteinen (`parts`), Eingaben (`inputs`) und Hilfe-Text. Die Form entscheidet, was wohin passt; die Kategorien sind reine Gliederung.
+2. **Editor** (`attach(doc)`): Baut DOM auf, verwaltet das Programmmodell, Drag & Drop, Paletten, Auto-Speicherung.
+3. **Runtime** (`newRuntime(prog, opts)`): Die VM. Sie kennt kein DOM (nur die Option `penCtx` für den Stift) und lässt sich headless in Tests betreiben.
+4. **Codegenerator** (`programToJava(prog, title)`, `programToPython(prog, title)`): Übersetzt das Programm in objektorientierten Code, ebenfalls DOM-frei.
+
+Der Editor instanziiert die Runtime beim Start-Knopf und trebt sie mit `requestAnimationFrame`: pro Bild ein `frame(now)`, danach `drawStage()`. Der Export am Dateiende stellt beides bereit:
+
+```js
+window.IC_BLOCKS = api;            // Browser
+module.exports = api;              // Node-Tests
+```
+
+`api` enthält `CATS`, `BLOCKS`, `parseProgram`, `serializeProgram`, `newRuntime`, `programToJava`, `programToPython`, `newBlock`, `attach` und mehr.
+
+## Das Programmformat
+
+Gespeichert wird JSON, serialisiert über `serializeProgram`. Das Format kennt drei Versionen:
+
+* **v1/v2** (historisch): Ursprung in der Bühnenmitte, y wächst nach oben.
+* **v3** (aktuell): Ursprung oben links, x von 0 bis 480, y von 0 bis 360. Richtung in Grad, 0 = oben, 90 = rechts.
+
+`parseProgram` rechnet v1/v2-Programme beim Laden automatisch um (x + 240, y zu 180 − y). Neue Programme haben immer `v: 3`. Ein Block hat `op` (Registry-Schlüssel), Werte in `in` und Öffnungen in `sub`:
+
+```json
+{ "op": "repeat", "in": { "count": "10" }, "sub": [ [ { "op": "move_steps", "in": { "steps": "10" } } ] ] }
+```
+
+## Runtime (VM)
+
+`newRuntime` kompiliert jedes Skript in eine Instruktionen-Liste. Hüt-Blöcke (`flag`, `when_key`, `when_msg`, `when_clicked`) werden zu Einstiegs-Punkten. Ein laufendes Skript ist ein **Thread-Objekt** mit eigener Instruktionen-Position, Werte-Stapel und Zuständen für `glide`, `say`/`think` mit Dauer und broadcast- und-warte.
+
+Wichtige Mechanik in `frame(now)`:
+
+* Alle Threads laufen pro Bild ein Stück (kooperativ, kein Preemption).
+* Ereignisse, die während eines Bildes ausgelöst werden (Nachricht, Klick), landen in einer Queue und werden in **Wellen** im selben Bild abgearbeitet: eine neue Welle startet die durch sie erzeugten Threads sofort mit, maximal 8 Wellen pro Bild.
+* `bcastwait` hält den sendenden Thread so lange an, bis alle durch die Nachricht gestarteten Threads beendet sind (`msgThreads`).
+* Blockierende Effekte (`warte`, `sage für`, `denke für`, `gleite`) geben `alive` zurück und zählen intern Zeit gegen `now`.
+
+Die Runtime exponiert eine kleine API (`broadcast`, `setMouse`, `click`, …), die der Editor für Klicks auf die Bühne und die Konsole nutzt. Klicks treffen die oberste sichtbare Figur (Ebenenreihenfolge in `rt.order`), sonst die Bühne.
+
+Klangerzeugung nutzt `AudioContext` mit Guard: Ohne Audio-Fähigkeit (Node-Tests) sind Ton-Blöcke reine Zustands-Änderungen ohne Fehler.
+
+## Editor und Drag & Drop
+
+`attach(doc)` nimmt ein beliebiges Dokument-ähnliches Objekt – der Editor redet nie direkt mit `document`, sondern über die übergebenen Elemente (`blk-ide`, `blk-cats`, `blk-pal`, `blk-help`, `blk-script`, `blk-sprites`, `blk-flag`, `blk-stop`, `blk-var-add`, `blk-pen`, `blk-ctr`, `blocks-save-form`, `blocks-json` …). Genau deshalb funktionieren die Tests ohne Browser.
+
+Drag & Drop seit Version 0.15:
+
+* `startDrag` entfernt den Block **nicht** aus dem Modell. Der gezogene Block bekommt nur das `_drag`-Flag und die CSS-Klasse `blk-dragging` (leicht abgedunkelt, ohne Maus-Ereignisse). So flackert beim Ziehen nichts und alle Blöcke bleiben sichtbar.
+* Erst beim Loslassen (`removeDragged`) verlässt der Block seine alte Stelle, danach `applyDrop` setzt ihn neu. Ein Zirkelschutz verhindert das Ablegen in den eigenen Unterbaum.
+* `computeDrop` entscheidet anhand der Zeiger-Position: obere Hälfte eines Blocks heißt „davor einfügen“, untere Hälfte „danach“; über eine Öffnung (sub) zeigt `showDropHint` eine pulsierende 6-Pixel-Linie die genaue Einfügestelle – auch „ganz vorne im Körper“ ist sichtbar.
+
+## Lernmodus und Expertenmodus
+
+Zwei Schalter wirken zusammen: `expertMode` (gemerkt in `localStorage` unter `blk.expert`, mit try/catch) und das `pro: true`-Flag am Block. `renderPalette` filtert Pro-Blöcke im Lernmodus aus, `applyMode` zeigt die Knöpfe für Code-Ansicht und Konsole nur im Expertenmodus. Blöcke, die ein Skript nutzen, verschwinden nicht: Das Filter betrifft nur die Palette.
+
+Die Kategorie-Knöpfe tragen die Kategorie-Farbe direkt (`style.background = cat.color`), die Blöcke greifen über die CSS-Variable `--c` auf dieselbe Farbe zurück.
+
+## Die Konsole
+
+`consoleRun(cmd)` parst Textbefehle (siehe Lehrer-Seite für die Liste). Besonderheit: Der Befehl ist das Wort mit dem Punkt, der Figurename darf Leerzeichen enthalten – `Figur 1.gehe 50` findet die Figur „Figur 1“ und führt `gehe 50` aus. Ohne Namen-Präfix trifft der Befehl die ausgewählte Figur. Die Konsole nutzt dieselbe Runtime-Instanz wie ein laufendes Programm. Das Protokoll ist auf 200 Zeilen gedeckelt: Überzählige Zeilen werden vorne entfernt, damit das Element in langen Sitzungen nicht unbegrenzt wächst.
+
+## Laufzeit-Optimierungen
+
+Drei Hebel halten die Werkstatt auch in langen Sitzungen flüssig:
+
+* **Ziehen ohne Reflow**: Der Geist-Block beim Ziehen folgt dem Zeiger per `transform: translate(...)` statt über `left`/`top`. CSS-Layout-Eigenschaften lösen pro Mausbewegung einen Bildaufbau (Reflow) aus, `transform` wird dagegen vom Compositor erledigt; ergänzend setzt die Geist-Klasse `will-change: transform`.
+* **Blasenbreiten-Cache**: `drawStage` misst die Textbreite einer Sprechblase (`measureText`, teuer) nur noch, wenn sich der Blasentext geändert hat. Der Cache hängt als `_bubW`/`_bubTxt` am Figur-Objekt; Felder mit führendem Unterstrich werden beim Speichern herausgefiltert.
+* **Protokoll-Deckel**: Die Konsole entfernt Zeilen über 200 hinaus sofort beim Anhängen.
+
+## Der Codegenerator
+
+`programToJava` und `programToPython` erzeugen aus dem Programmmodell vollständige, lauffähige Klassen-Dateien:
+
+* Eine Basisklasse `Figur` mit den gemeinsamen Attributen (`x`, `y`, Richtung, Sichtbarkeit) und Platzhalter-Methoden für alle benutzten Hilfsblöcke (etwa `void sage_fuer(Object p1, Object p2) { }` bzw. `def sage_fuer(self, p1, p2): pass`).
+* Je Figur eine eigene Klasse (`class Roboter extends Figur` / `class Roboter(Figur):`) mit einem Methodenrumpf pro Skript. Der Skript-Text der Blöcke steht als Kommentar über der Methode.
+* Ein `main` (Java) bzw. Modul-Ende (Python) erzeugt Instanzen und startet die ▶-Skripte als Threads.
+
+Methodennamen entstehen aus den deutschen Blocktexten über die `LANG_CALLS`-Tabelle; unbekannte Reporter werden als Parameter-Stubs übergeben. Namen werden pro Klasse disambiguiert (Suffix `_2` bei Kollision), Python-Keywords und Java-Keywords sind als Figurennamen ausgeschlossen (Ersatz-Suffix `_figur`).
+
+Die Buttons im Dialog: **Kopieren** (Clipboard-API), **Datei laden** (Blob-Download als `.java`/`.py`), **Als neues Projekt übernehmen** (POST an `/werkstatt/code/blocks/port`; der `CodeController::portBlocks` legt mit CSRF-Prüfung ein neues Java- oder Python-Projekt an und leitet auf dessen Seite weiter).
+
+## Versionierung und Dateiköpfe
+
+* `APP_VERSION` in `src/Support.php` folgt SemVer und steht im Footer (`templates/layout.php`). Änderungen werden in `CHANGELOG.md` (Keep-a-Changelog-Stil) festgehalten.
+* `ASSET_VERSION` wird bei jeder Änderung an Assets erhöht und hängt als Query-Parameter an CSS/JS-URLs (`?v=71.…`), damit Browser-Caches nach einem Update sicher umspringen.
+* Jede Projektdatei beginnt mit einem Standard-Kopf: Projektname, Datei-Beschreibung, `@author Matthias Glienke, letima development`, `@license CC BY-NC-SA 4.0`, `@version`. Bei Dateien mit Shebang steht der Kopf nach Zeile 1.
+
+## Tests
+
+Drei headless-Suiten laufen in Node:
+
+```bash
+node tools/ui-tests.js        # Editor, VM, Konsole, Generator (508 Tests)
+node tools/java-vm-tests.js  # Java-VM der Code-Werkstatt (123 Tests)
+node tools/asm-vm-tests.js   # Assembler-VM (47 Tests)
+node .tools/phpcheck.js <datei>   # PHP-Syntax
+```
+
+Die UI-Tests nutzen ein `FakeDoc`/`FakeEl`-Modell ohne echtes DOM. Wichtige Regeln, die aus Fehlern gelernt wurden:
+
+* Ein zweites `attach` auf ein bereits genutztes FakeDoc muss vorher `doc._handlers = {}` setzen, sonst feuern alte Listener parallel mit.
+* `FakeEl` kennt kein echtes `id`-Attribut: `setAttribute('id', …)` legt es nicht an, Suche über `getAttribute('id')`.
+* `textContent` aggregiert bei FakeEl keine Kind-Knoten; für Log-Texte gibt es einen Helper, der die Kinder einsammelt.
+* Nach `rt.click()` oder Zustands-Änderungen braucht ein Test immer einen `rt.frame()`-Aufruf, bevor Werte geprüft werden.
+
+## Continuous Integration
+
+GitHub Actions führt die Suiten und die Syntax-Checks aus (Workflow: `.github/workflows/ci.yml`, identische Kopie als `ci.yml` im Wurzelverzeichnis, beide Dateien müssen bytengleich sein). Zusätzlich prüft der Workflow **Marker**: Grep-Ausdrücke, die sicherstellen, dass jede implementierte Funktion in Quellcode UND Tests vorhanden bleibt (z. B. `BLK_COORD_OK`, `BLK_OOP_OK`, `BLK_DRAGVIS_OK`, `BLK_CONSOLE_OK`). Der Wert von `ASSET_VERSION` ist ebenfalls als Marker verdrahtet: Eine neue Version muss in `Support.php` und im Workflow zusammen geändert werden.
+
+Reihenfolge bei einem Feature: implementieren, Tests grün, `ASSET_VERSION` hochzählen, Marker in beiden Workflow-Dateien an allen Stellen ergänzen (Grep-Zeile, FAILED-Kette, beide DIAG-Zeilen), Paar-Kopie synchronisieren, pushen, CI grün abwarten.
+
+## Einen eigenen Block anlegen
+
+Beispiel: ein Block „springe“ in der Kategorie Bewegung.
+
+1. **Registry-Eintrag** in `BLOCKS`:
+
+```js
+jump: { cat: 'motion', kind: 'stack', inputs: { h: { type: 'slot', def: '20' } },
+  parts: ['springe ', { in: 'h' }, ' hoch'],
+  help: 'Lässt die Figur kurz hoch- und wieder runterspringen.' },
+```
+
+Mit `pro: true` wäre er nur im Expertenmodus sichtbar. Ein `c`-Block bekommt `{ sub: 0 }` in `parts`, ein Wert-Baustein ist `kind: 'rep'` oder `kind: 'bool'`.
+
+2. **VM-Instruktion**: In `newRuntime` beim Kompilieren einen Fall für `op === 'jump'` ergänzen, der `sp.y` ändert und zurückkehrt.
+
+3. **Codegenerator**: Eintrag in `LANG_CALLS` (Java- und Python-Name, Parameterzahl), damit die Code-Ansicht den Block übersetzt.
+
+4. **Tests**: Mindestens ein VM-Test (Zustand nach `frame`) und ein Editor-Test (Palette zeigt den Block) in `tools/ui-tests.js`, Testnamen mit `T`-Nummer und Issue-Nummer.
+
+5. **Release**: `ASSET_VERSION` hochzählen, Marker in beiden Workflow-Dateien ergänzen, `CHANGELOG.md` erweitern.
+
+## Offene Punkte
+
+Als Issues erfasst und noch nicht umgesetzt: Klone (#132), Listen (#137), eigene Bausteine (#138), Bühnen-Hintergründe (#139), Beispielprogramm-Vorlagen (#142), Vollbild-Ansicht (#143).
