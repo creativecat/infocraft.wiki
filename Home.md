@@ -74,12 +74,11 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in 0.26.0
+## Neu in 0.27.0
 
-* **Cursor deckungsgleich auch bei langem Text**: Die SQL-Eingabefelder brechen nicht mehr weich um, und das farbige Highlighting folgt derselben Umbruch-Regel; Cursor und Einfügemarke laufen auch bei langen SQL-Anweisungen nicht mehr auseinander. Oben führen Sprung-Links direkt zu den Aufgaben beziehungsweise Kapiteln.
-* **InfoBooks besser austeilen**: Seiten lassen sich beim Verteilen gezielt in einen bestehenden, einen neuen oder einen automatisch gewählten Ziel-Abschnitt der Klasse legen; ganze Abschnitte und komplette Bücher lassen sich ebenfalls an eine Klasse austeilen.
-* **Ehrlicher Lese-Hinweis und saubere Links**: Die Vorschau erklärt, dass es die eigene Seite ist, im Bereich Zusammenarbeit steht, dass die Klasse dort gemeinsam schreibt. Im Zusammenarbeit-Bereich verlinken Seiten nur noch auf Seiten, die allen mindestens zum Lesen zur Verfügung stehen.
-* **Schüler-Knopf repariert**: Der Knopf oben führt für Schülerinnen und Schüler zum Buch-Start des eigenen Klassenbuchs statt ins Leere.
+* **Eigene InfoBooks für Schülerinnen und Schüler**: Die Übersicht "Deine InfoBooks" listet persönliche Bücher neben dem Klassen-InfoBook; Schülerinnen und Schüler legen eigene Bücher an und verwalten sie vollständig, mit Seiten, Abschnitten und eigenem Bereich. Der Knopf oben führt dorthin. Das Verteilen an die Klasse bleibt der Lehrkraft vorbehalten.
+* **Keine doppelte Lernbereich-Überschrift**: Im Klassen-InfoBook steht der Bereich nicht mehr doppelt als Überschrift: Solange ein Abschnitt genauso heißt wie sein Bereich, zeigt die Navigation nur ein Icon vor dem Titel.
+* **Abschnitte verwalten**: In der Verwaltungsleiste einer Abschnittsansicht lassen sich Abschnitte umbenennen und teilen; das Teilen verschiebt ausgewählte Seiten in den neuen Abschnitt, das Löschen gab es bereits.
 
 ## Zielgruppe
 

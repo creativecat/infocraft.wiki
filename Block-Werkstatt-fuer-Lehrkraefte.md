@@ -245,12 +245,11 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Beispiel-Buchpakete**: Zwei fertige Pakete für Informatik 9 ("if-Anweisungen in Java", 11 Seiten, und "Vererbung in Java", 10 Seiten) liegen im Repository unter docs/beispielpakete und lassen sich über den Buchpaket-Import in jedem InfoBook anlegen; beide nutzen die neuen Schritte und Animationen und passen zu den Website-Präsentationen.
 * **Kleinigkeiten**: Das Ausklapp-Icon der InfoBook-Navigation zeigt "«" und "»" statt des Hamburger-Icons; der Hinweis "Freie Fläche" im Editor ist entfallen.
 
-## Neu in Runde 26 (0.26.0)
+## Neu in Runde 27 (0.27.0)
 
-* **Verteilen mit Ziel-Abschnitt**: Beim Verteilen einer InfoBook-Seite an eine Klasse lässt sich der Ziel-Abschnitt wählen: ein bestehender der Zielklasse, automatisch der passende im Bereich oder ein neuer mit eigenem Titel. Ganze Abschnitte und komplette Bücher lassen sich ebenfalls an eine Klasse austeilen; Meine-Bereich-Abschnitte bleiben außen vor, und nach dem Verteilen landet die Ansicht direkt beim Zielabschnitt.
-* **Zusammenarbeit ehrlicher erklärt**: Der Lese-Hinweis unterscheidet Vorschau, Zusammenarbeit und Lernbereich; in der Vorschau steht nicht mehr, Änderungen mache die Lehrkraft. Links im Zusammenarbeit-Bereich zeigen nur noch Seiten, die allen mindestens zum Lesen zur Verfügung stehen, und beim Buchübergang verlieren Kopien ihre alten Links.
-* **SQL-Eingabe ohne Versatz**: Die SQL-Felder brechen nicht mehr weich um, Cursor und farbiges Highlighting laufen auch bei langen Anweisungen deckungsgleich. Oben führen Sprung-Links direkt zu den Aufgaben beziehungsweise Kapiteln.
-* **Für Schülerinnen und Schüler**: Der Knopf oben führt zum Buch-Start des eigenen Klassenbuchs, und ein Hinweis für Lehrkräfte erklärt, wer in der Abschnittsansicht was sieht.
+* **Deine InfoBooks für Schülerinnen und Schüler**: Der Knopf oben führt in die Übersicht mit dem Klassen-InfoBook und den eigenen Büchern. Eigene Bücher werden vollständig von den Schülerinnen und Schülern verwaltet: Seiten anlegen und bearbeiten, Abschnitte anlegen, umbenennen, teilen und löschen, Vorlagen für den eigenen Bereich. Verteilen an Klassen und Schulteilungen bleiben der Lehrkraft vorbehalten.
+* **Ruhigere Navigation**: Heißt ein Abschnitt genauso wie sein Bereich (etwa "Lernbereich"), steht der Bereich nicht mehr doppelt: Die Navigation zeigt dann nur ein Icon vor dem Titel.
+* **Abschnitte teilen**: In der Verwaltungsleiste einer Abschnittsansicht lassen sich Abschnitte umbenennen und teilen; beim Teilen wandern die Häkchen-Seiten in den neuen Abschnitt. Eignet sich, um lange Abschnitte zu untergliedern, etwa "Meine Ideen" in Themen.
 
 ## Unterrichtsideen
 
