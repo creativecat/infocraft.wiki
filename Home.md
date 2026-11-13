@@ -20,7 +20,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | Python-Werkstatt | Python-Programme im Browser bearbeiten |
 | Java-IDE | Java-Projekte mit Grafik-API, Konsole und Diagramm-Sicht |
 | Assembler | Kleine VM mit Register- und Speicheransicht für Maschinennähe |
-| SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, auch Anwendungen wie ein Shop |
+| SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, Anwendungen wie ein Shop und erzählte SQL-Abenteuer mit Kapiteln |
 | Quiz | Quiz-Baukasten mit Auswertung |
 | Aufgaben & Katalog | Aufgaben verwalten, Klassen zuweisen, korrigieren, bewerten |
 | InfoBook | Interaktive, medienreiche Lernseiten; Bausteine für Java, SQL und eigene HTML-Eingabemasken auf einer Seite; Präsentationsmodus mit schrittweisem Einblenden der Elemente |
@@ -73,6 +73,13 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Das Ein-/Ausklapp-Icon der InfoBook-Navigation zeigt "«" und "»" statt des bisherigen Hamburger-Icons, das die Hauptnavigation daneben weiterhin nutzt.
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
+
+## Neu in 0.24.0
+
+* Die SQL-Werkstatt hat einen eigenen **Abenteuer-Bereich**: eine Übersicht aller Abenteuer mit Szenenbild, Story-Teaser und Fortschrittsbalken, darüber ein Einstieg direkt aus der Werkstatt-Übersicht.
+* Je Abenteuer gibt es eine **Kapitel-Ansicht** mit Rahmenhandlung, Szenenbild und SQL-Konsole: gelöste Kapitel bleiben mit Musterlösung sichtbar, das aktuelle Kapitel ist hervorgehoben, kommende sind verschlossen, und ein Finale-Banner feiert das Ende der Geschichte.
+* Drei neue Abenteuer mit je 10 Kapiteln: "Raumstation Alpha", "Das Museum des verschwundenen Meisterwerks" und "Festival der jungen Bühnen"; die Dateninsel zieht als viertes Abenteuer in die neue Ansicht ein.
+* Tabellen und ER-Diagramm stecken in einem aufklappbaren Werkzeugkasten; Austeilen und Rechte laufen unverändert über die SQL-Werkstatt.
 
 ## Zielgruppe
 

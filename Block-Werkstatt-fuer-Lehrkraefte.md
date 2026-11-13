@@ -245,6 +245,12 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Beispiel-Buchpakete**: Zwei fertige Pakete für Informatik 9 ("if-Anweisungen in Java", 11 Seiten, und "Vererbung in Java", 10 Seiten) liegen im Repository unter docs/beispielpakete und lassen sich über den Buchpaket-Import in jedem InfoBook anlegen; beide nutzen die neuen Schritte und Animationen und passen zu den Website-Präsentationen.
 * **Kleinigkeiten**: Das Ausklapp-Icon der InfoBook-Navigation zeigt "«" und "»" statt des Hamburger-Icons; der Hinweis "Freie Fläche" im Editor ist entfallen.
 
+## Neu in Runde 24 (0.24.0)
+
+* **SQL-Abenteuer**: Die SQL-Werkstatt hat einen Abenteuer-Bereich mit einer Übersicht aller Abenteuer (Szenenbild, Teaser, Fortschritt) und je Abenteuer einer Kapitel-Ansicht, die eine Geschichte erzählt: gelöste Kapitel bleiben mit Musterlösung sichtbar, das aktuelle ist hervorgehoben, kommende sind verschlossen.
+* **Drei neue Geschichten** mit je 10 Kapiteln: "Raumstation Alpha" (Systeme einer beschädigten Station mit SQL reparieren), "Das Museum des verschwundenen Meisterwerks" (einen Diebstahl über die Museumdatenbank aufklären) und "Festival der jungen Bühnen" (das Konzertprogramm wieder zusammenbauen); die Dateninsel zieht als viertes Abenteuer mit ein.
+* **Austeilen wie immer**: Abenteuer sind normale SQL-Vorlagen; wer Schreibrechte hat, darf die UPDATE-Kapitel lösen. Tabellen und ER-Diagramm stecken in einem aufklappbaren Werkzeugkasten, die SQL-Konsole bleibt immer griffbereit.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
