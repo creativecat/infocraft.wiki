@@ -245,12 +245,12 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Beispiel-Buchpakete**: Zwei fertige Pakete für Informatik 9 ("if-Anweisungen in Java", 11 Seiten, und "Vererbung in Java", 10 Seiten) liegen im Repository unter docs/beispielpakete und lassen sich über den Buchpaket-Import in jedem InfoBook anlegen; beide nutzen die neuen Schritte und Animationen und passen zu den Website-Präsentationen.
 * **Kleinigkeiten**: Das Ausklapp-Icon der InfoBook-Navigation zeigt "«" und "»" statt des Hamburger-Icons; der Hinweis "Freie Fläche" im Editor ist entfallen.
 
-## Neu in Runde 25 (0.25.0)
+## Neu in Runde 26 (0.26.0)
 
-* **Tipps statt Lösungen**: Der Tipp eines Abenteuer-Kapitels nennt die Denkrichtung, ohne die fertige SQL-Anweisung vorzugeben, etwa welche Spalte die Ausgabe ordnen sollte.
-* **Fehlversuche bleiben stehen**: Eine Eingabe, die noch nicht passt, geht nicht mehr verloren: Sie bleibt im Feld, und eine Rückmeldung benennt den konkreten Unterschied zur erwarteten Lösung, etwa fehlende Sortierung, fehlenden JOIN, SELECT * statt konkreter Spalten oder eine abweichende Zeilenzahl.
-* **Weg-Layout mit Storytelling**: Die Kapitel laufen als Stationen-Weg durchs Bild (zweispaltig, mobil untereinander), jedes mit eigenem Bild. Jedes Kapitel erzählt erst die Situation und warum die Daten gebraucht werden, erst dann steht die Aufgabe im eigenen Kasten.
-* **Cursor-Gefühl**: Im SQL-Bereich steht der Eingabe-Cursor exakt dort, wo das farbige Highlighting ihn zeigt.
+* **Verteilen mit Ziel-Abschnitt**: Beim Verteilen einer InfoBook-Seite an eine Klasse lässt sich der Ziel-Abschnitt wählen: ein bestehender der Zielklasse, automatisch der passende im Bereich oder ein neuer mit eigenem Titel. Ganze Abschnitte und komplette Bücher lassen sich ebenfalls an eine Klasse austeilen; Meine-Bereich-Abschnitte bleiben außen vor, und nach dem Verteilen landet die Ansicht direkt beim Zielabschnitt.
+* **Zusammenarbeit ehrlicher erklärt**: Der Lese-Hinweis unterscheidet Vorschau, Zusammenarbeit und Lernbereich; in der Vorschau steht nicht mehr, Änderungen mache die Lehrkraft. Links im Zusammenarbeit-Bereich zeigen nur noch Seiten, die allen mindestens zum Lesen zur Verfügung stehen, und beim Buchübergang verlieren Kopien ihre alten Links.
+* **SQL-Eingabe ohne Versatz**: Die SQL-Felder brechen nicht mehr weich um, Cursor und farbiges Highlighting laufen auch bei langen Anweisungen deckungsgleich. Oben führen Sprung-Links direkt zu den Aufgaben beziehungsweise Kapiteln.
+* **Für Schülerinnen und Schüler**: Der Knopf oben führt zum Buch-Start des eigenen Klassenbuchs, und ein Hinweis für Lehrkräfte erklärt, wer in der Abschnittsansicht was sieht.
 
 ## Unterrichtsideen
 

@@ -74,11 +74,12 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in 0.25.0
+## Neu in 0.26.0
 
-* Der **Eingabe-Cursor** im SQL-Bereich steht jetzt exakt zwischen denselben Zeichen, die das farbige Syntax-Highlighting anzeigt; die Schrift-Metriken von Feld und Overlay laufen nicht mehr auseinander.
-* **Echte Tipps**: Der Tipp eines Abenteuer-Kapitels gibt die Denkrichtung vor, ohne die Lösung zu verraten. Nach einem Fehlversuch bleibt die eingegebene SQL-Anweisung im Feld stehen, und eine gezielte Rückmeldung benennt, was noch fehlt, etwa der JOIN, die Sortierung oder die falsche Tabelle.
-* **Kapitel als Weg**: Die Abenteuer-Seite zeigt die Kapitel als Stationen-Weg mit gestrichelter Linie, Haken für Gelöstes, Schloss für Verschlossenes und einem eigenen Bild je Kapitel. Jedes Kapitel erzählt erst die Situation und den Grund für die Suche, erst danach fällt die konkrete Aufgabe ab.
+* **Cursor deckungsgleich auch bei langem Text**: Die SQL-Eingabefelder brechen nicht mehr weich um, und das farbige Highlighting folgt derselben Umbruch-Regel; Cursor und Einfügemarke laufen auch bei langen SQL-Anweisungen nicht mehr auseinander. Oben führen Sprung-Links direkt zu den Aufgaben beziehungsweise Kapiteln.
+* **InfoBooks besser austeilen**: Seiten lassen sich beim Verteilen gezielt in einen bestehenden, einen neuen oder einen automatisch gewählten Ziel-Abschnitt der Klasse legen; ganze Abschnitte und komplette Bücher lassen sich ebenfalls an eine Klasse austeilen.
+* **Ehrlicher Lese-Hinweis und saubere Links**: Die Vorschau erklärt, dass es die eigene Seite ist, im Bereich Zusammenarbeit steht, dass die Klasse dort gemeinsam schreibt. Im Zusammenarbeit-Bereich verlinken Seiten nur noch auf Seiten, die allen mindestens zum Lesen zur Verfügung stehen.
+* **Schüler-Knopf repariert**: Der Knopf oben führt für Schülerinnen und Schüler zum Buch-Start des eigenen Klassenbuchs statt ins Leere.
 
 ## Zielgruppe
 
