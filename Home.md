@@ -74,12 +74,11 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in 0.24.0
+## Neu in 0.25.0
 
-* Die SQL-Werkstatt hat einen eigenen **Abenteuer-Bereich**: eine Übersicht aller Abenteuer mit Szenenbild, Story-Teaser und Fortschrittsbalken, darüber ein Einstieg direkt aus der Werkstatt-Übersicht.
-* Je Abenteuer gibt es eine **Kapitel-Ansicht** mit Rahmenhandlung, Szenenbild und SQL-Konsole: gelöste Kapitel bleiben mit Musterlösung sichtbar, das aktuelle Kapitel ist hervorgehoben, kommende sind verschlossen, und ein Finale-Banner feiert das Ende der Geschichte.
-* Drei neue Abenteuer mit je 10 Kapiteln: "Raumstation Alpha", "Das Museum des verschwundenen Meisterwerks" und "Festival der jungen Bühnen"; die Dateninsel zieht als viertes Abenteuer in die neue Ansicht ein.
-* Tabellen und ER-Diagramm stecken in einem aufklappbaren Werkzeugkasten; Austeilen und Rechte laufen unverändert über die SQL-Werkstatt.
+* Der **Eingabe-Cursor** im SQL-Bereich steht jetzt exakt zwischen denselben Zeichen, die das farbige Syntax-Highlighting anzeigt; die Schrift-Metriken von Feld und Overlay laufen nicht mehr auseinander.
+* **Echte Tipps**: Der Tipp eines Abenteuer-Kapitels gibt die Denkrichtung vor, ohne die Lösung zu verraten. Nach einem Fehlversuch bleibt die eingegebene SQL-Anweisung im Feld stehen, und eine gezielte Rückmeldung benennt, was noch fehlt, etwa der JOIN, die Sortierung oder die falsche Tabelle.
+* **Kapitel als Weg**: Die Abenteuer-Seite zeigt die Kapitel als Stationen-Weg mit gestrichelter Linie, Haken für Gelöstes, Schloss für Verschlossenes und einem eigenen Bild je Kapitel. Jedes Kapitel erzählt erst die Situation und den Grund für die Suche, erst danach fällt die konkrete Aufgabe ab.
 
 ## Zielgruppe
 
