@@ -19,6 +19,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | HTML-Werkstatt | Webseiten schreiben und direkt im Browser betrachten |
 | Python-Werkstatt | Python-Programme im Browser bearbeiten |
 | Java-IDE | Java-Projekte mit Grafik-API, Konsole und Diagramm-Sicht |
+| Netzwerk-Werkstatt | Ein simuliertes Heimnetz mit Router, Geräten, Browser, Webserver und DNS: eigene Webseiten bauen, freischalten und über IP oder Domain aufrufen, Missionen lösen |
 | Assembler | Kleine VM mit Register- und Speicheransicht für Maschinennähe |
 | SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, Anwendungen wie ein Shop und erzählte SQL-Abenteuer mit Kapiteln |
 | Quiz | Quiz-Baukasten mit Auswertung |
@@ -74,13 +75,13 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in 0.27.0
+## Neu in 0.28.0 und 0.29.0
 
-* **Eigene InfoBooks für Schülerinnen und Schüler**: Die Übersicht "Deine InfoBooks" listet persönliche Bücher neben dem Klassen-InfoBook; Schülerinnen und Schüler legen eigene Bücher an und verwalten sie vollständig, mit Seiten, Abschnitten und eigenem Bereich. Der Knopf oben führt dorthin. Das Verteilen an die Klasse bleibt der Lehrkraft vorbehalten.
-* **Keine doppelte Lernbereich-Überschrift**: Im Klassen-InfoBook steht der Bereich nicht mehr doppelt als Überschrift: Solange ein Abschnitt genauso heißt wie sein Bereich, zeigt die Navigation nur ein Icon vor dem Titel.
-* **Abschnitte verwalten**: In der Verwaltungsleiste einer Abschnittsansicht lassen sich Abschnitte umbenennen und teilen; das Teilen verschiebt ausgewählte Seiten in den neuen Abschnitt, das Löschen gab es bereits.
+* **Prüfungsmodus in vier Phasen**: Vorbereitung, Durchführung, Korrektur und Herausgabe; Arbeiten an A/B-Gruppen, Gruppen einzeln starten oder nachstarten, Live-Sperre ohne eigenes Neuladen, Code-Korrektur mit BE-Summen und farbigem Zeilen-Diff (#209 bis #212).
+* **Ankündigungen mit Zeitraum**: Ankündigungen können optional mit Anzeige-Zeitraum von/bis gepflegt werden (#208).
+* **Netzwerk-Werkstatt (7. Jahrgangsstufe)**: Ein simuliertes Heimnetz mit Router, Ports und lokalen IPs (192.168.0.x): Computer, Smartphone, Drucker, Webserver, DNS-Server und Access Point anstecken, WLAN mit Passwort einrichten, eigene Webseiten auf dem Webserver bauen und freischalten, im Browser per IP oder Domain aufrufen, DNS-Tabellen pflegen, acht Missionen lösen; die Klasse teilt sich ein Netz, die Lehrkraft kann exportieren, importieren und zurücksetzen (#220 bis #226).
 
-## Zielgruppe
+## Zielgruppe## Zielgruppe
 
 * **Lehrkräfte** starten mit der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].
 * **Mitentwickler** finden technische Hintergründe auf der Seite [[Block-Werkstatt-fuer-Entwickler]].

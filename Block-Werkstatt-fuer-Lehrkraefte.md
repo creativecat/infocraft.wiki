@@ -251,6 +251,15 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 * **Ruhigere Navigation**: Heißt ein Abschnitt genauso wie sein Bereich (etwa "Lernbereich"), steht der Bereich nicht mehr doppelt: Die Navigation zeigt dann nur ein Icon vor dem Titel.
 * **Abschnitte teilen**: In der Verwaltungsleiste einer Abschnittsansicht lassen sich Abschnitte umbenennen und teilen; beim Teilen wandern die Häkchen-Seiten in den neuen Abschnitt. Eignet sich, um lange Abschnitte zu untergliedern, etwa "Meine Ideen" in Themen.
 
+## Neu in Runde 28 (0.28.0)
+
+* **Prüfungsmodus in vier Phasen**: Vorbereitung, Durchführung, Korrektur und Herausgabe. Arbeiten an A/B-Gruppen austeilen (auch nachträglich übernehmen), Gruppen einzeln oder zusammen starten, Live-Sperre ohne eigenes Neuladen der Schülerseite. In der Korrekturphase lassen sich eingereichte Arbeiten direkt bearbeiten und mit BE-Summen bewerten, die Herausgabe zeigt einen farbigen Zeilen-Diff.
+* **Ankündigungen mit Zeitraum**: Ankündigungen können optional mit einem Anzeige-Zeitraum von/bis gepflegt werden.
+
+## Neu in Runde 29 (0.29.0)
+
+* **Netzwerk-Werkstatt für die 7. Jahrgangsstufe**: Die Klasse baut gemeinsam ein simuliertes Heimnetz: Router mit Ports, Computer, Smartphone, Drucker, Webserver, DNS-Server und Access Point erhalten automatisch lokale IPs (192.168.0.x). Am Webserver bauen Schülerinnen und Schüler eigene Webseiten (Vorlage "Schulzeitung"), schalten sie frei und rufen sie im simulierten Browser über IP oder Domain auf; die Fehlerfälle (kein DNS, unbekannte Domain, kein Webserver, 404) machen sichtbar, was beim Aufruf einer Seite passiert. WLAN-Name und Passwort werden am Router eingerichtet, das Smartphone tritt über die WLAN-Einstellungen bei, Access Points erweitern das Netz. Acht Missionen führen spielerisch durch die Werkstatt. Die Lehrkraft kann das Klassennetz als JSON exportieren, importieren und zurücksetzen. Passt zu LehrplanPLUS 7: Struktur und Funktionsweise des Internets, Adressierung (IP, DNS), WWW als Dienst.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
