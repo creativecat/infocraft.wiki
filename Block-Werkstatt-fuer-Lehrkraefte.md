@@ -258,7 +258,7 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 
 ## Neu in Runde 29 (0.29.0)
 
-* **Netzwerk-Werkstatt für die 7. Jahrgangsstufe**: Die Klasse baut gemeinsam ein simuliertes Heimnetz: Router mit Ports, Computer, Smartphone, Drucker, Webserver, DNS-Server und Access Point erhalten automatisch lokale IPs (192.168.0.x). Am Webserver bauen Schülerinnen und Schüler eigene Webseiten (Vorlage "Schulzeitung"), schalten sie frei und rufen sie im simulierten Browser über IP oder Domain auf; die Fehlerfälle (kein DNS, unbekannte Domain, kein Webserver, 404) machen sichtbar, was beim Aufruf einer Seite passiert. WLAN-Name und Passwort werden am Router eingerichtet, das Smartphone tritt über die WLAN-Einstellungen bei, Access Points erweitern das Netz. Acht Missionen führen spielerisch durch die Werkstatt. Die Lehrkraft kann das Klassennetz als JSON exportieren, importieren und zurücksetzen. Passt zu LehrplanPLUS 7: Struktur und Funktionsweise des Internets, Adressierung (IP, DNS), WWW als Dienst.
+* **Netzwerk-Werkstatt für die 7. Jahrgangsstufe**: Die Klasse baut gemeinsam ein simuliertes Heimnetz: Router mit Ports, Computer, Smartphone, Drucker, Webserver, DNS-Server und Access Point erhalten automatisch lokale IPs (192.168.0.x). Am Webserver bauen Schülerinnen und Schüler eigene Webseiten (Vorlage "Schulzeitung"), schalten sie frei und rufen sie im simulierten Browser über IP oder Domain auf; die Fehlerfälle (kein DNS, unbekannte Domain, kein Webserver, 404) machen sichtbar, was beim Aufruf einer Seite passiert. WLAN-Name und Passwort werden am Router eingerichtet, das Smartphone tritt über die WLAN-Einstellungen bei, Access Points erweitern das Netz. Acht Missionen führen spielerisch durch die Werkstatt. Die Lehrkraft kann das Klassennetz als JSON exportieren, importieren und zurücksetzen; Router-Log und Webserver-Logs je Gerät (Zeit, Quell-IP, Pfad, Statuscode) machen Anfragen sichtbar. Passt zu LehrplanPLUS 7: Struktur und Funktionsweise des Internets, Adressierung (IP, DNS), WWW als Dienst.
 
 ## Neu in Runde 30 (0.30.0)
 
@@ -276,6 +276,17 @@ Falls die Werkstatt nach dem Update leer erschien: die Updates a46ae77 und 0f05e
 * **Netzwerk: keine Unterbrechungen mehr**: Das Klassennetz wird weiter live aktualisiert, aber die Oberfläche baut sich nur noch auf, wenn wirklich etwas passiert ist. Eingaben im Browser oder im Access-Point-Fenster bleiben erhalten, Speichern funktioniert zuverlässig.
 * **Netzwerk: Router mit echten Ports**: Der Router zeigt acht Anschlüsse, belegte Ports leuchten grün, jede Leitung endet an ihrem eigenen Port. Gut erkennbar auch am Projektor: Die Geräte-Schrift ist deutlich größer.
 * **Netzwerk: Rückweg aus dem HTML-Editor**: Nach der Übernahme einer Webserver-Seite in die HTML-Werkstatt gibt es dort einen direkten Knopf zurück zur Netzwerk-Werkstatt; nach dem Speichern landet man sofort wieder im Netz.
+
+
+## Neu in Runde 32 (Netzwerk-Logs, #218)
+
+* **Netzwerk: Logs je Gerät**: Der Router protokolliert jetzt auch DHCP-IP-Vergaben ("IP-Vergabe (DHCP): NAME erhält IP") und HTTP-Anfragen mit Statuscode (HTTP 200/404). Jeder Webserver führt ein eigenes Anfrage-Log mit Zeit, Quell-IP, Pfad und Statuscode (200/404), im Webserver-Fenster unter "Webserver-Log (Anfragen an NAME)" aufklappbar; 404-Zugriffe sind rot markiert. Die Lehrkraft kann alle Logs (Router und Geräte) gemeinsam leeren. Kein Versionssprung: Nachtrag zu 0.31.0 (Commit 7e07d8cf).
+
+## Unterrichtsideen zu den Netzwerk-Logs
+
+* **Was steht im Log?**: Nach einem Browser-Aufruf die Webserver-Log-Zeile gemeinsam lesen: Uhrzeit, Quell-IP, Pfad, HTTP-Status. Passt zu LehrplanPLUS 7: Struktur und Funktionsweise des Internets, Anfrage-Antwort-Prinzip des WWW.
+* **Fehlerdetektive**: Eine freigeschaltete Seite sperren, dann die Seite erneut aufrufen: Der 404-Eintrag landet rot im Log. Schülerinnen und Schüler erklären, warum der Server "nicht gefunden" antwortet, obwohl die Leitung steht.
+* **DHCP beobachten**: Ein neues Gerät anschließen und im Router-Log die IP-Vergabe verfolgen: Woher kommt die 192.168.0.x? Warum bekommt jedes Gerät eine eigene Nummer?
 
 ## Unterrichtsideen
 

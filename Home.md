@@ -19,7 +19,7 @@ InfoCraft ist eine offene Lernplattform für Informatik, die mit einfacher PHP-I
 | HTML-Werkstatt | Webseiten schreiben und direkt im Browser betrachten |
 | Python-Werkstatt | Python-Programme im Browser bearbeiten |
 | Java-IDE | Java-Projekte mit Grafik-API, Konsole und Diagramm-Sicht |
-| Netzwerk-Werkstatt | Ein simuliertes Heimnetz mit Router, Geräten, Browser, Webserver und DNS: eigene Webseiten bauen, freischalten und über IP oder Domain aufrufen, Beispielseiten laden, Seiten mit der HTML-Werkstatt austauschen, Drucker per Kabel oder WLAN anbinden, für die Oberstufe OSI-Schichten anzeigen, Geräte frei verschieben, Router mit echten Ports; Missionen lösen |
+| Netzwerk-Werkstatt | Ein simuliertes Heimnetz mit Router, Geräten, Browser, Webserver und DNS: eigene Webseiten bauen, freischalten und über IP oder Domain aufrufen, Beispielseiten laden, Seiten mit der HTML-Werkstatt austauschen, Drucker per Kabel oder WLAN anbinden, für die Oberstufe OSI-Schichten anzeigen, Geräte frei verschieben, Router mit echten Ports; Geräte-Logs je Webserver (Zeit, Quell-IP, Pfad, Statuscode); Missionen lösen |
 | Assembler | Kleine VM mit Register- und Speicheransicht für Maschinennähe |
 | SQL-Werkstatt | Datenbank-Übungen mit geführten Aufgaben, Anwendungen wie ein Shop und erzählte SQL-Abenteuer mit Kapiteln |
 | Quiz | Quiz-Baukasten mit Auswertung |
@@ -75,13 +75,9 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in 0.31.0
+## Neu in Runde 32 (Netzwerk-Logs, #218)
 
-* **Werkstatt-Seiten ohne Titel-Block (#235)**: Die großen Emoji-Titel mit Beschreibung sind aus allen Werkstatt-Übersichten (HTML, SQL, Code, Netzwerk, Diagramme, Quiz, Prüfungen, Wiki, InfoBook) entfernt. Der Inhalt rückt nach oben, die Kurzbeschreibung erscheint als Tooltip am Seitentitel oben in der Leiste.
-* **Netzwerk: Geräte frei verschieben (#236)**: Alle Geräte lassen sich per Drag & Drop auf der Bühne ziehen, die Position wird im Netz gespeichert.
-* **Netzwerk: ruhiges Polling (#237)**: Die Oberfläche baut sich nur noch auf, wenn sich das Klassennetz wirklich geändert hat. Offene Geräte-Fenster und laufende Eingaben werden nicht mehr unterbrochen, das Speichern (z. B. Access Point) funktioniert zuverlässig.
-* **Netzwerk: Router-Ports und größere Schrift (#238)**: Der Router zeigt acht Anschluss-Ports, belegte Ports leuchten grün, jede Leitung dockt am eigenen Port an. Die Geräteschrift ist deutlich größer.
-* **Netzwerk: Rückweg aus dem HTML-Editor (#239)**: Wer eine Webserver-Seite in die HTML-Werkstatt übernommen hat, findet dort einen Knopf zurück zur Netzwerk-Werkstatt und landet nach dem Speichern direkt wieder im Netz.
+* **Netzwerk: Logs je Gerät (#218)**: Der Router protokolliert jetzt auch DHCP-IP-Vergaben ("IP-Vergabe (DHCP): NAME erhält IP") und HTTP-Anfragen mit Statuscode (HTTP 200/404). Jeder Webserver führt ein eigenes Log mit Zeit, Quell-IP, Pfad und Statuscode; im Webserver-Fenster klappt das Panel "Webserver-Log (Anfragen an NAME)" den Verlauf auf, 404-Zugriffe erscheinen rot. Die Lehrkraft kann alle Logs gemeinsam leeren. Kein Versionssprung: die Änderungen sind ein Nachtrag zu 0.31.0 (Commit 7e07d8cf, CI-Marker NET_PCD_OK/NET_DLOG_OK).
 
 ## Zielgruppe
 
