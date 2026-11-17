@@ -269,6 +269,14 @@ Impressum und Datenschutzerklärung verwalten Lehrkräfte in den Admin-Einstellu
 
 Falls die Werkstatt nach dem Update leer erschien: die Updates a46ae77 und 0f05e31 (17.11.2026) beheben das; nach `git pull` und hartem Neuladen baut sich die Bühne auch bei alten Netzständen auf.
 
+## Neu in Runde 31 (0.31.0)
+
+* **Mehr Platz auf allen Werkstatt-Seiten**: Die großen Titelbilder mit Beschreibung sind weg, der Seitentitel steht ohnehin oben in der Leiste. Die Kurzbeschreibung jeder Werkstatt erscheint als Tooltip, wenn man mit der Maus über dem Titel verweilt, der Inhalt rückt dafür spürbar nach oben.
+* **Netzwerk: Geräte frei verschieben**: Geräte per Drag & Drop an eine beliebige Stelle der Bühne ziehen, die Position bleibt gespeichert, auch am nächsten Schultag.
+* **Netzwerk: keine Unterbrechungen mehr**: Das Klassennetz wird weiter live aktualisiert, aber die Oberfläche baut sich nur noch auf, wenn wirklich etwas passiert ist. Eingaben im Browser oder im Access-Point-Fenster bleiben erhalten, Speichern funktioniert zuverlässig.
+* **Netzwerk: Router mit echten Ports**: Der Router zeigt acht Anschlüsse, belegte Ports leuchten grün, jede Leitung endet an ihrem eigenen Port. Gut erkennbar auch am Projektor: Die Geräte-Schrift ist deutlich größer.
+* **Netzwerk: Rückweg aus dem HTML-Editor**: Nach der Übernahme einer Webserver-Seite in die HTML-Werkstatt gibt es dort einen direkten Knopf zurück zur Netzwerk-Werkstatt; nach dem Speichern landet man sofort wieder im Netz.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
