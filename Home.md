@@ -75,9 +75,11 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * Der Hinweis "Freie Fläche" ist aus dem Editor entfernt.
 * Zwei importierbare Beispiel-Buchpakete für Informatik 9 liegen im Repository unter docs/beispielpakete: "if-Anweisungen in Java" (11 Seiten) und "Vererbung in Java" (10 Seiten), beide mit Schritten und Animationen.
 
-## Neu in Runde 32 (Netzwerk-Logs, #218)
+## Neu in 0.32.0 (Design-Überarbeitung, #241 und #242)
 
-* **Netzwerk: Logs je Gerät (#218)**: Der Router protokolliert jetzt auch DHCP-IP-Vergaben ("IP-Vergabe (DHCP): NAME erhält IP") und HTTP-Anfragen mit Statuscode (HTTP 200/404). Jeder Webserver führt ein eigenes Log mit Zeit, Quell-IP, Pfad und Statuscode; im Webserver-Fenster klappt das Panel "Webserver-Log (Anfragen an NAME)" den Verlauf auf, 404-Zugriffe erscheinen rot. Die Lehrkraft kann alle Logs gemeinsam leeren. Kein Versionssprung: die Änderungen sind ein Nachtrag zu 0.31.0 (Commit 7e07d8cf, CI-Marker NET_PCD_OK/NET_DLOG_OK).
+* **Helles, ruhiges Design (#241)**: Die ganze Oberfläche ist auf ein helles Farbschema umgestellt (hintergründiges Grauweiss, blaue Akzentfarbe, System-Schriftart). Sidebar und Topbar sind hell und halbtransparent mit weichem Weichzeichner-Effekt, Knöpfe sind als abgerundete Pillen gestaltet, runde Icon-Knöpfe und ein sanfter Fokus-Ring kommen dazu. Formularfelder, Tabellen (Zebra-Streifen und Hover), Karten und die Login-Seite folgen demselben Stil. Alles reine CSS-Überschreibungen, keine Templates zerstört.
+* **Vektor-Icons statt Emoji (#242)**: Navigation, Startseiten-Karten, Login-Banner und Modul-Icons nutzen jetzt einheitliche Vektor-Icons aus der lizenzierten IcoMoon-Auswahl (40 Icons, eingebettet als SVG-Masken, Colorierung per currentColor). Die Icons skalieren sauber, folgen der Textfarbe und ersetzen die bisherigen Emoji (Hammer, Schloss, Häuschen und Co.). Modul-Icons werden zentral über `ic_module_icon()` in `src/Support.php` je Modul-Slug zugeordnet.
+* **Tests**: 821 UI-Tests (5 neue zur Design-Runde), Version 0.32.0, ASSET_VERSION 87.
 
 ## Zielgruppe
 

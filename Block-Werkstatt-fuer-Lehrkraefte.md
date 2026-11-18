@@ -278,9 +278,10 @@ Falls die Werkstatt nach dem Update leer erschien: die Updates a46ae77 und 0f05e
 * **Netzwerk: Rückweg aus dem HTML-Editor**: Nach der Übernahme einer Webserver-Seite in die HTML-Werkstatt gibt es dort einen direkten Knopf zurück zur Netzwerk-Werkstatt; nach dem Speichern landet man sofort wieder im Netz.
 
 
-## Neu in Runde 32 (Netzwerk-Logs, #218)
+## Neu in Runde 33 (0.32.0)
 
-* **Netzwerk: Logs je Gerät**: Der Router protokolliert jetzt auch DHCP-IP-Vergaben ("IP-Vergabe (DHCP): NAME erhält IP") und HTTP-Anfragen mit Statuscode (HTTP 200/404). Jeder Webserver führt ein eigenes Anfrage-Log mit Zeit, Quell-IP, Pfad und Statuscode (200/404), im Webserver-Fenster unter "Webserver-Log (Anfragen an NAME)" aufklappbar; 404-Zugriffe sind rot markiert. Die Lehrkraft kann alle Logs (Router und Geräte) gemeinsam leeren. Kein Versionssprung: Nachtrag zu 0.31.0 (Commit 7e07d8cf).
+* Die Oberfläche ist heller und ruhiger gestaltet: weiche Hintergründe, blaue Akzentfarbe, runde Pillen-Knöpfe und halbtransparente Sidebar. Die Bedienelemente wirken damit deutlich moderner und einheitlicher.
+* Alle Emoji-Icons in Navigation und auf den Startseiten-Karten sind durch sauber skalierende Vektor-Icons ersetzt. Sie folgen der Textfarbe und bleiben auch bei großer Schrift scharf.
 
 ## Unterrichtsideen zu den Netzwerk-Logs
 
