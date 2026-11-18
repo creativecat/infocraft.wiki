@@ -81,6 +81,13 @@ Impressum und Datenschutzerklärung sind in den Admin-Einstellungen hinterlegt. 
 * **Vektor-Icons statt Emoji (#242)**: Navigation, Startseiten-Karten, Login-Banner und Modul-Icons nutzen jetzt einheitliche Vektor-Icons aus der lizenzierten IcoMoon-Auswahl (40 Icons, eingebettet als SVG-Masken, Colorierung per currentColor). Die Icons skalieren sauber, folgen der Textfarbe und ersetzen die bisherigen Emoji (Hammer, Schloss, Häuschen und Co.). Modul-Icons werden zentral über `ic_module_icon()` in `src/Support.php` je Modul-Slug zugeordnet.
 * **Tests**: 821 UI-Tests (5 neue zur Design-Runde), Version 0.32.0, ASSET_VERSION 87.
 
+## Neu in 0.33.0 (Icon-Umbau komplett, Wiki-Modul entfernt)
+
+* **Icons überall**: Die Vektor-Icons aus Runde 33 laufen jetzt durch die komplette Oberfläche, auch über alle Unterseiten (Werkstatt-Details, InfoBook-Leiste, Prüfungs- und Quiz-Seiten, Moderationsansicht). Emoji-Icons (Hammer, Play/Stop-Dreiecke, Hamburger, Disketten & Co.) sind flächendeckend ersetzt; die Icon-Auswahl ist auf 120 IcoMoon-Icons gewachsen.
+* **Icon-Wechsel nach Rückmeldung**: HTML-Werkstatt nutzt jetzt `icon-embed2`, Diagramme `icon-design`, das Hauptmenü `icon-menu8`, Quizze `icon-trophy3`, Prüfungen `icon-clipboard2`.
+* **Wiki-Modul entfernt**: Das separate Wiki-Modul ist raus; InfoBooks decken dieselben Anwendungsfälle ab (Schritt-für-Schritt-Seiten, Präsentieren, Verteilen an Klassen). Bestehende Wiki-Datenbankinhalte bleiben unangetastet.
+* **Tests**: 826 UI-Tests (5 neue zur Icon-Runde), Version 0.33.0, ASSET_VERSION 88.
+
 ## Zielgruppe
 
 * **Lehrkräfte** starten mit der Seite [[Block-Werkstatt-fuer-Lehrkraefte]].

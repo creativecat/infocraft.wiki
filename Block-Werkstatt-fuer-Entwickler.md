@@ -311,3 +311,12 @@ Die Features aus Runde 17 sind umgesetzt: Klone (#132), Listen (#137), eigene Ba
 * **CI**: Neue statische Marker `DESIGN_OK`, `ICONCSS_OK`, `ICONNAV_OK`, `ICONHOME_OK`, `ICONMAP_OK`, `ICONTEST_OK`; `BLK_HEAD_OK` auf 0.32.0, `ASSETV_OK` auf 87. Beide ci.yml-Exemplare (Root und .github/workflows) bytengleich.
 * **Tests**: T136a bis T136e (5 Tests für Tokens, Icon-Klassen, Login-Optik, Modul-Icon-Map und Icon-Einbindung), T130r und T135k auf 0.32.0/87 angehoben; insgesamt 821 UI-Tests bei 123 Java- und 47 ASM-Tests. Commits 7fbf586 (Style/Layout/Home/Support/CHANGELOG), a5a76d2 (ui-tests.js), 700b98d (beide ci.yml), CI-Run 44256892107.
 * **Bewusst offen**: Emoji-Icons in Detail-Templates der Werkstätten (z. B. InfoBook-Leiste) sind unverändert und in einer Folgerunde zu prüfen.
+
+
+## Runde 34: Technische Notizen (kompletter Icon-Umbau, Wiki raus)
+
+* **Icon-Flächendeckung**: Emoji-Icons sind aus allen Templates und aus app.js entfernt (Play/Stop/Dreiecke per grep-Prüfreihe EMOJIFREE_OK gesperrt). Play/Stop-Knöpfe (exam_manage, praesentation_moderator, code_project, sql_overview, InfoBook-Einbettungen) nutzen ic-play/ic-stop; icv-code-run und icv-db-run in app.js erzeugen Icon-Spans per icnHtml(). Die Icon-Map in `src/Support.php` wurde nach Vorgabe umgestellt: html=ic-embed2, diagramme=ic-design, quiz=ic-trophy3, pruefung=ic-clipboard2; das Hauptmenü in layout.php nutzt ic-menu8. Insgesamt 120 Icons als SVG-Masken (currentColor), Klassen stabile `.ic-<name>`.
+* **Wiki-Modul entfernt**: WikiController, WikiPage-Modell, die drei wiki-Templates, die Wiki-Routen und der Modul-Eintrag sind gelöscht; Migrator ohne Wiki-Seeding. PresentationController nutzt ic_render_markdown aus Support.php (weiterhin vorhanden). Bestehende Wiki-Tabellen in Installationen werden nicht angefasst.
+* **CI**: Neue Marker ICONSWAP_OK, NOWIKI_OK, EMOJIFREE_OK, ICONR34_OK; ICONNAV auf menu8, ICONMAP auf embed2 angehoben, ASSETV_OK auf 88, BLK_HEAD_OK auf 0.33.0.
+* **Tests**: T137a bis T137e (5 neue), mehrere bestehende Tests auf Icon-Klassen umgestellt (T119p, T130f, T134g/i, T136c/e, T136b prueft masks >= 120); 826 UI-Tests, 123 Java-VM, 47 ASM. Version 0.33.0, ASSET_VERSION 88.
+* **Bewusst verblieben**: Pfeil-Zeichen in Tooltips/Prosa, Option-Emojis in Auswahlboxen sowie Bühnen-/Konsolentexte in block-editor.js und network.js sind bewusst unverändert und optional in einer Folgerunde.

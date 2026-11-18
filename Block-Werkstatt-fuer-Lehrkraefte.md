@@ -289,6 +289,11 @@ Falls die Werkstatt nach dem Update leer erschien: die Updates a46ae77 und 0f05e
 * **Fehlerdetektive**: Eine freigeschaltete Seite sperren, dann die Seite erneut aufrufen: Der 404-Eintrag landet rot im Log. Schülerinnen und Schüler erklären, warum der Server "nicht gefunden" antwortet, obwohl die Leitung steht.
 * **DHCP beobachten**: Ein neues Gerät anschließen und im Router-Log die IP-Vergabe verfolgen: Woher kommt die 192.168.0.x? Warum bekommt jedes Gerät eine eigene Nummer?
 
+## Neu in Runde 34 (0.33.0)
+
+* Die einheitlichen Vektor-Icons sind jetzt auf allen Unterseiten zu sehen, inklusive InfoBook-Leiste, Werkstatt-Details, Quiz- und Prüfungsseiten. HTML-Werkstatt, Diagramme, Quizze und Prüfungen haben die gewünschten neuen Icons (embed2, design, trophy3, clipboard2), das Hauptmenü nutzt icon-menu8.
+* Das Wiki-Modul ist entfernt: für kurze Anleitungen und Schritt-für-Schritt-Materialien sind InfoBooks das Mittel der Wahl (Buch anlegen, Seiten mit Schritten bauen, an die Klasse verteilen). Alte Wiki-Inhalte in der Datenbank werden nicht gelöscht.
+
 ## Unterrichtsideen
 
 1. **Erstes Programm**: Figur, ▶-Block, gehe-wiederhole-Kombination, Pfeiltasten-Steuerung.
